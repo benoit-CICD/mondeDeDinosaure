@@ -42,7 +42,7 @@ export function pageDiplome({ page, esc, site }, { prenom, chemin }) {
   /* Seul le diplôme s'imprime, sur une page A4 à l'italienne. */
   @page { size: A4 landscape; margin: 10mm; }
   @media print {
-    .entete, .pied, .fil-ariane, .bandeau-theme, .manchot, .pelle-bouton, .neige, .neige-zone,
+    .entete, .pied, .fil-ariane, .bandeau-theme, .manchot, .neige-outils, .deneigeuse, .neige, .neige-zone,
     .diplome-page__titre, .diplome__actions, .lien-evitement { display: none !important; }
     main, .section { padding: 0 !important; margin: 0 !important; }
     .diplome { box-shadow: none; break-inside: avoid; }

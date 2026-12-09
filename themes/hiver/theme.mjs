@@ -1,12 +1,13 @@
-// Le thème d'hiver : la neige tombe et s'entasse en bas de l'écran, une pelle
-// pour déneiger, 10 flocons d'or à trouver avec l'aide d'un manchot, un diplôme…
-// et une touche de Noël en décembre, avec un cadeau le 25.
+// Le thème d'hiver : la neige tombe et s'entasse en bas de l'écran, une pelle et
+// une déneigeuse pour déneiger, 10 flocons d'or à trouver avec l'aide d'un
+// manchot, un diplôme… et une touche de Noël en décembre, avec un cadeau le 25.
 //
 // Ce dossier contient tout le thème :
 //   theme.mjs       ces réglages, lus par le générateur (tools/build.mjs)
 //   hiver.css       couleurs et décor (html.hiver), touche de Noël (html.hiver.noel)
 //   hiver.js        la touche de Noël en décembre, et le cadeau du 25
 //   neige.js        la neige qui tombe et s'entasse, et la pelle
+//   deneigeuse.js   la déneigeuse qui traverse l'écran, et son petit conducteur
 //   chasse.js       la chasse aux 10 flocons d'or, le manchot qui guide, le diplôme
 //   surprises.js    les autres surprises (dinosaure frileux, volcan, boules de neige…)
 //   accueil.mjs     décor de la scène de l'accueil (bonhomme de neige, sapin…)
@@ -39,13 +40,15 @@ export default {
   // … et le bouton qui l'efface (page Confidentialité).
   effacerAvec: "le bouton « Recommencer la chasse », sous le menu",
   // Ce qui se manipule au clavier (affiché sur la page Accessibilité).
-  clavier: "La neige se déblaie aussi au clavier : le bouton « Prendre la pelle » déneige alors tout l’écran d’un coup. "
-    + "Le manchot et les flocons d’or se manipulent aussi au clavier.",
+  clavier: "La neige se déblaie aussi au clavier : le bouton « Prendre la pelle » déneige alors tout l’écran d’un coup, "
+    + "et le bouton « Appeler la déneigeuse » s’active avec Entrée ou Espace (les lecteurs d’écran annoncent l’arrivée "
+    + "de la déneigeuse, puis la fin du déneigement). Le manchot et les flocons d’or se manipulent aussi au clavier.",
 
   // Feuilles de style et scripts de ce dossier, chargés après ceux de themes/commun/.
-  // neige.js avant chasse.js : le manchot et le flocon enfoui ont besoin de la neige.
+  // neige.js avant deneigeuse.js et chasse.js : la déneigeuse, le manchot et le
+  // flocon enfoui ont besoin de la neige.
   css: ["hiver.css"],
-  js: ["hiver.js", "neige.js", "chasse.js", "surprises.js"],
+  js: ["hiver.js", "neige.js", "deneigeuse.js", "chasse.js", "surprises.js"],
 
   // Décor ajouté à la scène de l'accueil.
   accueil: { fond, devant, boutons },
@@ -64,6 +67,7 @@ export default {
         liste: [
           "🌨️ La <strong>neige</strong> tombe et s’entasse en bas de l’écran.",
           "🧤 Enfile tes gants : la <strong>pelle</strong>, en bas à droite, déneige l’écran… et cache peut-être un trésor.",
+          "🚜 Pas envie de pelleter ? Appelle la <strong>déneigeuse</strong> : son petit conducteur traverse tout l’écran et déblaie la neige sur son passage.",
           "🐧 Le <strong>manchot</strong>, en bas à gauche, te pose des devinettes.",
           "🤫 Et des <strong>surprises</strong> un peu partout : clique, tape, explore !",
         ],
@@ -118,7 +122,13 @@ export default {
     neige: {
       hauteurMax: 1 / 3,     // part de la hauteur de l'écran que la neige peut couvrir
       hauteurMaxJeux: 0.1,   // sur les pages de jeux (jeux/…), pour ne pas gêner la partie
-      duree: 300,            // secondes pour atteindre la hauteur maximale (5 minutes)
+      duree: 120,            // secondes pour atteindre la hauteur maximale (2 minutes)
+    },
+    // La déneigeuse (deneigeuse.js) : le temps qu'elle met à traverser l'écran, de
+    // dureeMin (presque pas de neige) à dureeMax (neige au plus haut).
+    deneigeuse: {
+      dureeMin: 10,          // secondes
+      dureeMax: 20,          // secondes
     },
     // La touche de Noël, en décembre (hiver.js). Pour l'essayer un autre mois :
     // ajouter #noel au bout de l'adresse ; pour le cadeau du 25 : #25-decembre.

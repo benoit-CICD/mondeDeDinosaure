@@ -246,6 +246,7 @@ themes/
     hiver.css            couleurs et décor (html.hiver), touche de Noël (html.hiver.noel)
     hiver.js             la touche de Noël en décembre, et le cadeau du 25
     neige.js             la neige qui tombe et s’entasse, et la pelle (window.Neige)
+    deneigeuse.js        la déneigeuse qui traverse l’écran, et son petit conducteur
     chasse.js            la chasse aux 10 flocons d’or, le manchot qui guide, le diplôme
     surprises.js         les autres surprises (dinosaure frileux, volcan, boules de neige…)
     accueil.mjs          décor de la scène de l’accueil (bonhomme de neige, sapin…)
@@ -343,7 +344,7 @@ Garder les règles d’Halloween : couper les animations avec « réduire les an
 - **Couleurs** bleu glacier (clair et sombre), liseré de givre sous le menu, et sur l’accueil un paysage enneigé :
   sol et sommets blancs, neige sur le volcan et les fougères, bonhomme de neige, écharpe rayée pour le dinosaure.
 - **La neige** (`themes/hiver/neige.js`) tombe dès l’arrivée et **s’entasse en bas de l’écran**, jusqu’à
-  **un tiers** de sa hauteur en **cinq minutes** ; sur les pages de jeux (`jeux/…`), elle s’arrête à **10 %** pour ne pas
+  **un tiers** de sa hauteur en **deux minutes** ; sur les pages de jeux (`jeux/…`), elle s’arrête à **10 %** pour ne pas
   gêner la partie. Ces trois valeurs se règlent dans `themes/hiver/theme.mjs` (`reglages.neige`).
   - C’est un calque posé devant la page, qui laisse passer les clics. La forme de la neige est gardée dans la mémoire
     de la visite : on la retrouve d’une page à l’autre. Sur une page de jeu, elle est seulement affichée moins haut
@@ -353,6 +354,15 @@ Garder les règles d’Halloween : couper les animations avec « réduire les an
     le doigt, penche dans le sens du geste et déblaie la neige sur son passage, avec de petites gerbes ; elle ne travaille qu’en bas
     de l’écran, le reste de la page reste utilisable. Échap ou « Poser la pelle » la repose.
     **Au clavier**, le même bouton déneige tout l’écran d’un coup.
+  - **La déneigeuse** (`themes/hiver/deneigeuse.js`) : le bouton **« Appeler la déneigeuse »**, juste au-dessus de la
+    pelle, fait venir une petite déneigeuse orange. Elle entre par la gauche, traverse tout l’écran et enlève la neige
+    sur son passage ; sa fraise tourne à l’avant et la goulotte rejette la neige en gerbe. Dans la cabine, on aperçoit
+    son conducteur : un enfant de 6 ou 7 ans au teint brun, aux cheveux courts un peu frisés, en t-shirt bleu, les deux
+    mains sur le volant. Il sourit et tire un bout de langue tant il est concentré.
+    La traversée dure de **10 secondes** (presque pas de neige) à **20 secondes** (neige au plus haut), réglables dans
+    `themes/hiver/theme.mjs` (`reglages.deneigeuse`). Pendant son passage, la neige ne s’entasse plus et la pelle attend.
+    Elle découvre aussi le flocon d’or enfoui de la page des familles. Le bouton marche au clavier, et les lecteurs
+    d’écran annoncent l’arrivée de la déneigeuse puis la fin du déneigement.
   - Rien ne reste caché pour de bon : la page gagne en bas une marge de la hauteur de la neige, et un élément atteint
     avec la touche Tab remonte au-dessus de la neige.
   - Avec « réduire les animations », il ne neige pas. Pour essayer sans attendre : ajouter `#neige-rapide` à
@@ -388,8 +398,8 @@ Garder les règles d’Halloween : couper les animations avec « réduire les an
   l’ouvre avec le bouton « Ouvre-le ! » (ou Entrée), le nœud se défait et tombe, le couvercle s’envole, des étoiles
   jaillissent et un message animé souhaite « Joyeux Noël, Noah ! ». Le texte se règle dans `themes/hiver/theme.mjs`
   (`reglages.noel.cadeau`). Pour l’essayer un autre jour : ajouter `#25-decembre` à l’adresse.
-- **L’annonce des nouveautés** présente tout l’hiver en cinq rubriques : partout sur le site (neige, pelle, manchot,
-  surprises), la chasse aux flocons d’or et le diplôme, les nouveaux jeux (avec leurs liens), les dinosaures du froid
+- **L’annonce des nouveautés** présente tout l’hiver en cinq rubriques : partout sur le site (neige, pelle, déneigeuse,
+  manchot, surprises), la chasse aux flocons d’or et le diplôme, les nouveaux jeux (avec leurs liens), les dinosaures du froid
   (liens vers les 4 fiches) et Noël (décembre, cadeau du 25). Elle n’apparaît **qu’une seule fois**, même d’une visite
   à l’autre (mémoire durable, clé `annonce-hiver-nouveautes`).
 - **Les jeux** :

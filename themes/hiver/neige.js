@@ -1,7 +1,7 @@
 /* La neige du thème d'hiver.
 
    Des flocons tombent sur la page et s'entassent en bas de l'écran, jusqu'à un
-   tiers de sa hauteur en cinq minutes, moins haut sur les pages de jeux pour ne
+   tiers de sa hauteur en deux minutes, moins haut sur les pages de jeux pour ne
    pas gêner la partie (reglages.neige dans theme.mjs).
    La neige est dessinée sur un <canvas> posé devant la page, qui laisse passer
    les clics. Sa forme est gardée dans la mémoire de la visite : on la retrouve
@@ -13,6 +13,11 @@
    pointeur en pelle ; on la passe sur la neige, à la souris ou au doigt, pour
    déneiger. Au clavier, le même bouton déneige tout l'écran d'un coup.
    Échap, ou un nouvel appui sur le bouton, repose la pelle.
+
+   Les boutons des outils sont rangés ensemble en bas à droite (.neige-outils) et
+   apparaissent dès que la neige tient : la pelle, et au-dessus la déneigeuse
+   (deneigeuse.js), qui se sert de window.Neige. Pendant que la déneigeuse
+   travaille, la neige ne s'entasse plus et la pelle attend.
 
    Pour que la neige ne cache jamais rien pour de bon, la page gagne en bas une
    marge de la hauteur de la neige (--neige-hauteur, dans hiver.css) : on peut
@@ -34,7 +39,7 @@
   var R = Theme.reglages.neige || {};
   var surJeux = /\/jeux\//.test(location.pathname);
   var PART_MAX = surJeux ? R.hauteurMaxJeux || 0.1 : R.hauteurMax || 1 / 3;
-  var DUREE = (R.duree || 300) / (location.hash === "#neige-rapide" ? 10 : 1); // secondes
+  var DUREE = (R.duree || 120) / (location.hash === "#neige-rapide" ? 10 : 1); // secondes
   var COLONNE = 4;        // largeur d'une colonne de neige (px)
   var TALUS = 3;          // écart de hauteur toléré entre deux colonnes voisines (px)
   var ECHANTILLONS = 96;  // points gardés en mémoire pour la page suivante
@@ -64,17 +69,21 @@
   zone.className = "neige-zone";
   zone.hidden = true;
 
+  var outils = document.createElement("div"); // les boutons des outils, en bas à droite
+  outils.className = "neige-outils";
+  outils.hidden = true;
+
   var bouton = document.createElement("button");
   bouton.type = "button";
   bouton.className = "pelle-bouton";
-  bouton.hidden = true;
   bouton.setAttribute("aria-pressed", "false");
   bouton.innerHTML = PELLE_SVG + "<span>Prendre la pelle</span>";
   var libelle = bouton.querySelector("span");
+  outils.appendChild(bouton);
 
   document.body.appendChild(canvas);
   document.body.appendChild(zone);
-  document.body.appendChild(bouton);
+  document.body.appendChild(outils);
 
   /* ---------- État ---------- */
   var L = 0, H = 0;                   // taille de l'écran (px)
@@ -90,6 +99,7 @@
   var tenue = false;                  // la pelle est en main
   var pelle = null;                   // position de la pelle {x, y}, ou null
   var balayage = null;                // déneigement automatique (clavier)
+  var occupe = false;                 // la déneigeuse travaille (occuper())
   var elan = 0, inclinaison = 0;      // la pelle penche dans le sens où on la pousse
   var temps = 0, avant = 0, idImage = 0, enMarche = false;
 
@@ -230,20 +240,26 @@
     }
   }
 
-  function projeter(x, y, quantite) {
-    var nb = Math.min(10, Math.ceil(quantite / 150));
-    for (var k = 0; k < nb && gerbes.length < 160; k++) {
+  /* De la neige projetée en gerbe : une poignée de flocons par tranche de 150 px²
+     de neige retirée. Le jet de la pelle est court ; la déneigeuse donne le sien
+     (vitesses en px/s, pesanteur, durée de vie en secondes, nombre de flocons). */
+  var JET_PELLE = { max: 10, plafond: 160, etale: 24, vx: [-120, 120], vy: [-330, -110], pesanteur: 650, vie: [0.6, 1] };
+  function entre(bornes) { return bornes[0] + Math.random() * (bornes[1] - bornes[0]); }
+  function projeter(x, y, quantite, jet) {
+    var j = jet || JET_PELLE;
+    var nb = Math.min(j.max, Math.ceil(quantite / 150));
+    for (var k = 0; k < nb && gerbes.length < j.plafond; k++) {
       gerbes.push({
-        x: x + (Math.random() - 0.5) * 24, y: y,
-        vx: (Math.random() - 0.5) * 240, vy: -110 - Math.random() * 220,
-        r: 1.5 + Math.random() * 2.5, vie: 0.6 + Math.random() * 0.4, age: 0,
+        x: x + (Math.random() - 0.5) * j.etale, y: y,
+        vx: entre(j.vx), vy: entre(j.vy), pesanteur: j.pesanteur,
+        r: 1.5 + Math.random() * 2.5, vie: entre(j.vie), age: 0,
       });
     }
   }
   function bougerGerbes(dt) {
     for (var k = gerbes.length - 1; k >= 0; k--) {
       var g = gerbes[k];
-      g.age += dt; g.vy += 650 * dt; g.x += g.vx * dt; g.y += g.vy * dt;
+      g.age += dt; g.vy += g.pesanteur * dt; g.x += g.vx * dt; g.y += g.vy * dt;
       if (g.age >= g.vie) gerbes.splice(k, 1);
     }
   }
@@ -282,7 +298,7 @@
   }
 
   bouton.addEventListener("click", function (e) {
-    if (balayage) return;
+    if (balayage || occupe) return;
     if (tenue) { poser("Pelle posée."); return; }
     if (e.detail === 0) {
       /* Activé au clavier (Entrée, Espace) : on déneige tout d'un coup. */
@@ -524,9 +540,11 @@
     racine.style.setProperty("--neige-hauteur", voulue + "px");
   }
 
-  function majBouton() {
-    var visible = tenue || plusHaut >= 14 || document.activeElement === bouton;
-    if (bouton.hidden === visible) bouton.hidden = !visible;
+  /* Les boutons des outils se montrent dès que la neige tient, et restent là
+     pendant le travail ou tant que l'un d'eux a le focus. */
+  function majOutils() {
+    var visible = tenue || occupe || plusHaut >= 14 || outils.contains(document.activeElement);
+    if (outils.hidden === visible) outils.hidden = !visible;
     if (tenue) majZone();
   }
 
@@ -537,13 +555,13 @@
     avant = t;
     temps += dt;
     tomber(dt);
-    saupoudrer(dt);
+    if (!occupe) saupoudrer(dt);
     if (balayage) balayer(dt);
     ebouler();
     bougerGerbes(dt);
     dessiner();
     majMarge();
-    majBouton();
+    majOutils();
   }
 
   function demarrer() {
@@ -565,7 +583,7 @@
     arreter();
     poser();
     ctx.clearRect(0, 0, L, H);
-    bouton.hidden = true;
+    outils.hidden = true;
     margeAffichee = -1;
     racine.style.removeProperty("--neige-hauteur");
   });
@@ -583,23 +601,62 @@
   document.addEventListener("pointerdown", function () { auClavier = false; }, true);
   document.addEventListener("focusin", function (e) {
     var el = e.target;
-    if (!auClavier || !enMarche || el === bouton || !el.getBoundingClientRect) return;
+    if (!auClavier || !enMarche || outils.contains(el) || !el.getBoundingClientRect) return;
     var r = el.getBoundingClientRect(), h = 0;
     for (var i = colonne(r.left), fin = colonne(r.right); i <= fin; i++) h = Math.max(h, haut[i]);
     var limite = H - h - 12;
     if (r.bottom > limite && r.top > 90) window.scrollBy(0, Math.min(r.bottom - limite, r.top - 90));
   });
 
-  /* ---------- Pour les autres scripts du thème (chasse.js) ---------- */
+  /* ---------- Pour les autres scripts du thème (deneigeuse.js, chasse.js) ---------- */
   var ecouteurs = [];
   function deneige(xMin, xMax) {
     for (var k = 0; k < ecouteurs.length; k++) ecouteurs[k](xMin, xMax);
   }
+
+  /* La quantité de neige tombée : 0 sans neige, 1 quand elle est au plus haut. */
+  function niveau() {
+    if (!n || !plafondMoyen) return 0;
+    var somme = 0;
+    for (var i = 0; i < n; i++) somme += haut[i];
+    return Math.min(1, somme / n / plafondMoyen);
+  }
+
+  /* Retire toute la neige entre xMin et xMax (px) ; rend la quantité retirée (px²). */
+  function deblayer(xMin, xMax) {
+    if (!n || xMax < 0 || xMin > L) return 0;
+    var retiree = 0;
+    for (var i = colonne(xMin), fin = colonne(xMax); i <= fin; i++) {
+      if (haut[i] > 0) { retiree += haut[i] * COLONNE; haut[i] = 0; }
+    }
+    if (retiree > 0) { modifiee = true; deneige(xMin, xMax); }
+    return retiree;
+  }
+
+  /* La déneigeuse travaille (oui) ou a fini : pendant son passage, la pelle est
+     posée et attend, et la neige ne s'entasse plus. */
+  function occuper(oui) {
+    occupe = !!oui;
+    if (occupe && tenue) poser();
+    if (occupe) bouton.setAttribute("aria-disabled", "true");
+    else bouton.removeAttribute("aria-disabled");
+  }
+
   window.Neige = {
     /** Hauteur de la neige (px) à la position x de l'écran. */
     hauteur: function (x) { return n ? haut[colonne(x)] : 0; },
-    /** Appelle f(xMin, xMax) quand la pelle vient de déneiger entre ces positions. */
+    /** Appelle f(xMin, xMax) quand on vient de déneiger entre ces positions. */
     surDeneige: function (f) { ecouteurs.push(f); },
+    /** La quantité de neige tombée, de 0 (rien) à 1 (au plus haut). */
+    niveau: niveau,
+    /** Retire toute la neige entre xMin et xMax (px) ; rend la quantité retirée. */
+    deblayer: deblayer,
+    /** Projette de la neige depuis (x, y) ; jet : voir JET_PELLE. */
+    projeter: projeter,
+    /** La boîte des boutons d'outils, en bas à droite. */
+    outils: outils,
+    /** occuper(true) quand la déneigeuse part, occuper(false) quand elle a fini. */
+    occuper: occuper,
   };
 
   dimensionner();

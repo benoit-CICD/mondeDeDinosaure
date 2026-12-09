@@ -7,7 +7,8 @@
      bonhomme   sort du bonhomme de neige de l'accueil quand on le touche ;
      recherche  apparaît quand on écrit le bon mot dans la recherche du catalogue ;
      neige      enfoui sous la neige, en bas de l'écran : il faut déneiger avec la pelle
-                (au clavier, « Prendre la pelle » déneige tout l'écran d'un coup) ;
+                (au clavier, « Prendre la pelle » déneige tout l'écran d'un coup) ou
+                avec la déneigeuse (deneigeuse.js) ;
      memory     attend à la fin d'une partie de memory terminée.
    Les flocons trouvés sont gardés d'une visite à l'autre (mémoire durable),
    jusqu'à « Recommencer la chasse ».
@@ -83,7 +84,7 @@
     { id: "microraptor", page: sur(/\/dinosaures\/microraptor\.html$/), cible: ".fiche__illustration", variante: "mini", style: "left:16%;top:20%",
       indice: "Le dinosaure à quatre ailes cache un flocon d’or dans ses plumes. Regarde bien son portrait !" },
     { id: "familles", page: sur(/\/familles\/(index\.html)?$/), variante: "neige",
-      indice: "Sur la page des familles de dinosaures, un flocon d’or dort tout au fond de la neige, en bas de l’écran. Prends la pelle !" },
+      indice: "Sur la page des familles de dinosaures, un flocon d’or dort tout au fond de la neige, en bas de l’écran. Prends la pelle, ou appelle la déneigeuse !" },
     { id: "memory", page: sur(/\/jeux\/memory\.html$/), variante: "memory",
       indice: "Termine une partie de memory : un flocon d’or attend les champions à la fin." },
   ];
@@ -106,6 +107,7 @@
     "Les flocons d’or sont petits et brillent à peine. Ouvre grand les yeux !",
     "Certains flocons se cachent derrière les encadrés : seul leur haut dépasse.",
     "La pelle, en bas à droite de l’écran, sert à déneiger… et peut-être à trouver un trésor !",
+    "Juste au-dessus de la pelle, tu peux appeler la déneigeuse. Fais coucou à son petit conducteur !",
   ];
 
   /* ---------- Ramasser un flocon ---------- */

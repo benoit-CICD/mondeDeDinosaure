@@ -107,7 +107,7 @@ html.hiver.noel {
 @keyframes scintille { from { opacity: .55; } to { opacity: 1; } }
 @keyframes etoile { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 
-/* ---------- 5. La neige et la pelle (neige.js) ---------- */
+/* ---------- 5. La neige, la pelle (neige.js) et la déneigeuse (deneigeuse.js) ---------- */
 .neige {
   position: fixed; inset: 0; width: 100%; height: 100%;
   z-index: 90; pointer-events: none; /* sous le menu (100), devant la page */
@@ -116,28 +116,68 @@ html.hiver.noel {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 91;
   touch-action: none; cursor: none;
 }
-.pelle-bouton {
+/* Les boutons des outils, en bas à droite : la déneigeuse au-dessus de la pelle. */
+.neige-outils {
   position: fixed; z-index: 92;
   right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: flex-end; gap: .5rem;
+}
+.neige-outils[hidden] { display: none; }
+.pelle-bouton, .deneigeuse-bouton {
   display: inline-flex; align-items: center; gap: .45rem;
   min-height: 44px; padding: .4em 1.05em .4em .8em;
   font: inherit; font-size: .9rem; font-weight: 800; line-height: 1.2;
   color: #12324f; background: #fff; border: 2px solid #8dbfe6; border-radius: 999px;
   box-shadow: 0 4px 16px rgba(18, 50, 79, .28); cursor: pointer;
+  transition: transform .1s ease-out;
 }
-.pelle-bouton svg { width: 30px; height: 30px; margin: -4px 0; flex: none; }
+.pelle-bouton svg, .deneigeuse-bouton svg { width: 30px; height: 30px; margin: -4px 0; flex: none; }
 .pelle-icone__poignee { stroke: #2b2f33; }
 .pelle-bouton[aria-pressed="true"] .pelle-icone__poignee { stroke: #fff; }
-.pelle-bouton:hover { border-color: var(--jungle); }
-.pelle-bouton[aria-pressed="true"] { color: #fff; background: #1d4f7a; border-color: #1d4f7a; }
-.pelle-bouton:focus-visible { outline: 3px solid var(--ambre); outline-offset: 3px; }
+.pelle-bouton:hover, .deneigeuse-bouton:hover { border-color: var(--jungle); }
+.pelle-bouton:active, .deneigeuse-bouton:active { transform: scale(.97); } /* dès l'appui */
+/* La pelle en main, ou la déneigeuse en route. */
+.pelle-bouton[aria-pressed="true"], .deneigeuse-bouton[aria-disabled="true"] { color: #fff; background: #1d4f7a; border-color: #1d4f7a; }
+/* La pelle attend pendant que la déneigeuse passe. */
+.pelle-bouton[aria-disabled="true"] { opacity: .55; box-shadow: none; }
+.pelle-bouton[aria-disabled="true"], .deneigeuse-bouton[aria-disabled="true"] { cursor: default; transform: none; }
+.pelle-bouton:focus-visible, .deneigeuse-bouton:focus-visible { outline: 3px solid var(--ambre); outline-offset: 3px; }
 @media (prefers-color-scheme: dark) {
-  .pelle-bouton { color: var(--texte); background: var(--fond-carte); border-color: #4d7aa3; }
-  .pelle-bouton[aria-pressed="true"] { color: #0b1824; background: #8cc8f0; border-color: #8cc8f0; }
+  .pelle-bouton, .deneigeuse-bouton { color: var(--texte); background: var(--fond-carte); border-color: #4d7aa3; }
+  .pelle-bouton[aria-pressed="true"], .deneigeuse-bouton[aria-disabled="true"] { color: #0b1824; background: #8cc8f0; border-color: #8cc8f0; }
   .pelle-icone__poignee { stroke: #e6edf3; }
   .pelle-bouton[aria-pressed="true"] .pelle-icone__poignee { stroke: #0b1824; }
 }
-html:not(.theme-actif) .neige, html:not(.theme-actif) .neige-zone, html:not(.theme-actif) .pelle-bouton { display: none !important; }
+
+/* La déneigeuse : devant la neige, derrière les boutons et le manchot. Elle laisse
+   passer les clics. Sa taille suit celle de l'écran ; deneigeuse.js la mesure. */
+.deneigeuse {
+  position: fixed; z-index: 90; left: 0; bottom: 0;
+  width: min(clamp(180px, 36vh, 320px), 64vw); aspect-ratio: 260 / 180;
+  pointer-events: none;
+}
+.deneigeuse[hidden] { display: none; }
+.deneigeuse svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.deneigeuse__caisse { animation: deneigeuse-cahot .42s ease-in-out infinite; }
+.deneigeuse__fraise { transform-box: fill-box; transform-origin: 50% 50%; animation: deneigeuse-fraise .5s linear infinite; }
+.deneigeuse__lueur { animation: deneigeuse-gyrophare .8s ease-in-out infinite; }
+.deneigeuse__fumee circle { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: deneigeuse-fumee 1.2s ease-out infinite; }
+.deneigeuse__fumee circle:nth-child(2) { animation-delay: .4s; }
+.deneigeuse__fumee circle:nth-child(3) { animation-delay: .8s; }
+.conducteur__tete { transform-box: fill-box; transform-origin: 52% 96%; animation: conducteur-tete 1.1s ease-in-out infinite; }
+.conducteur__yeux { transform-box: fill-box; transform-origin: 50% 50%; animation: conducteur-cligne 3.7s ease-in-out infinite; }
+@keyframes deneigeuse-cahot { 50% { transform: translateY(-1.3px); } }
+@keyframes deneigeuse-fraise { to { transform: rotate(-360deg); } } /* elle ramasse la neige par en dessous */
+@keyframes deneigeuse-gyrophare { 0%, 100% { opacity: .12; } 50% { opacity: .85; } }
+@keyframes deneigeuse-fumee {
+  0% { transform: translate(0, 0) scale(.4); opacity: .65; }
+  100% { transform: translate(-16px, -20px) scale(1.5); opacity: 0; }
+}
+@keyframes conducteur-tete { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes conducteur-cligne { 0%, 92%, 98%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+
+html:not(.theme-actif) .neige, html:not(.theme-actif) .neige-zone,
+html:not(.theme-actif) .neige-outils, html:not(.theme-actif) .deneigeuse { display: none !important; }
 
 /* La page gagne en bas une marge de la hauteur de la neige : on peut toujours
    faire défiler le texte au-dessus, rien ne reste caché dessous. */
@@ -429,7 +469,7 @@ html:not(.hiver) .manchot { display: none; }
   .cadeau__etincelle { display: none; }
 }
 @media print {
-  .neige, .neige-zone, .pelle-bouton, .hiver-deco, .hiver.noel .entete::after,
+  .neige, .neige-zone, .neige-outils, .deneigeuse, .hiver-deco, .hiver.noel .entete::after,
   .manchot, .flocon-cache, .poudre-neige, .boule-de-neige,
   .bonhomme-bouton, .volcan-bouton, .dino-bouton { display: none !important; }
   html.hiver body { padding-bottom: 0; }
