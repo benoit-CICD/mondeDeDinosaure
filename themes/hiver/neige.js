@@ -15,8 +15,8 @@
    Échap, ou un nouvel appui sur le bouton, repose la pelle.
 
    Les boutons des outils sont rangés ensemble en bas à droite (.neige-outils) et
-   apparaissent dès que la neige tient : la pelle, et au-dessus la déneigeuse
-   (deneigeuse.js), qui se sert de window.Neige. Pendant que la déneigeuse
+   apparaissent dès que la neige tient : la pelle, et au-dessus le chasse-neige
+   (deneigeuse.js), qui se sert de window.Neige. Pendant que le chasse-neige
    travaille, la neige ne s'entasse plus et la pelle attend.
 
    Pour que la neige ne cache jamais rien pour de bon, la page gagne en bas une
@@ -99,7 +99,7 @@
   var tenue = false;                  // la pelle est en main
   var pelle = null;                   // position de la pelle {x, y}, ou null
   var balayage = null;                // déneigement automatique (clavier)
-  var occupe = false;                 // la déneigeuse travaille (occuper())
+  var occupe = false;                 // le chasse-neige travaille (occuper())
   var elan = 0, inclinaison = 0;      // la pelle penche dans le sens où on la pousse
   var temps = 0, avant = 0, idImage = 0, enMarche = false;
 
@@ -241,7 +241,7 @@
   }
 
   /* De la neige projetée en gerbe : une poignée de flocons par tranche de 150 px²
-     de neige retirée. Le jet de la pelle est court ; la déneigeuse donne le sien
+     de neige retirée. Le jet de la pelle est court ; le chasse-neige donne le sien
      (vitesses en px/s, pesanteur, durée de vie en secondes, nombre de flocons). */
   var JET_PELLE = { max: 10, plafond: 160, etale: 24, vx: [-120, 120], vy: [-330, -110], pesanteur: 650, vie: [0.6, 1] };
   function entre(bornes) { return bornes[0] + Math.random() * (bornes[1] - bornes[0]); }
@@ -633,7 +633,7 @@
     return retiree;
   }
 
-  /* La déneigeuse travaille (oui) ou a fini : pendant son passage, la pelle est
+  /* Le chasse-neige travaille (oui) ou a fini : pendant son passage, la pelle est
      posée et attend, et la neige ne s'entasse plus. */
   function occuper(oui) {
     occupe = !!oui;
@@ -655,7 +655,7 @@
     projeter: projeter,
     /** La boîte des boutons d'outils, en bas à droite. */
     outils: outils,
-    /** occuper(true) quand la déneigeuse part, occuper(false) quand elle a fini. */
+    /** occuper(true) quand le chasse-neige part, occuper(false) quand il a fini. */
     occuper: occuper,
   };
 

@@ -246,7 +246,7 @@ themes/
     hiver.css            couleurs et décor (html.hiver), touche de Noël (html.hiver.noel)
     hiver.js             la touche de Noël en décembre, et le cadeau du 25
     neige.js             la neige qui tombe et s’entasse, et la pelle (window.Neige)
-    deneigeuse.js        la déneigeuse qui traverse l’écran, et son petit conducteur
+    deneigeuse.js        le chasse-neige qui traverse l’écran, et son petit conducteur
     chasse.js            la chasse aux 10 flocons d’or, le manchot qui guide, le diplôme
     surprises.js         les autres surprises (dinosaure frileux, volcan, boules de neige…)
     accueil.mjs          décor de la scène de l’accueil (bonhomme de neige, sapin…)
@@ -354,15 +354,16 @@ Garder les règles d’Halloween : couper les animations avec « réduire les an
     le doigt, penche dans le sens du geste et déblaie la neige sur son passage, avec de petites gerbes ; elle ne travaille qu’en bas
     de l’écran, le reste de la page reste utilisable. Échap ou « Poser la pelle » la repose.
     **Au clavier**, le même bouton déneige tout l’écran d’un coup.
-  - **La déneigeuse** (`themes/hiver/deneigeuse.js`) : le bouton **« Appeler la déneigeuse »**, juste au-dessus de la
-    pelle, fait venir une petite déneigeuse orange. Elle entre par la gauche, traverse tout l’écran et enlève la neige
-    sur son passage ; sa fraise tourne à l’avant et la goulotte rejette la neige en gerbe. Dans la cabine, on aperçoit
-    son conducteur : un enfant de 6 ou 7 ans au teint brun, aux cheveux courts un peu frisés, en t-shirt bleu, les deux
-    mains sur le volant. Il sourit et tire un bout de langue tant il est concentré.
+  - **Le chasse-neige** (`themes/hiver/deneigeuse.js`) : le bouton **« Appeler le chasse-neige »**, juste au-dessus de
+    la pelle, fait venir un petit camion orange avec une saleuse bleue à l’arrière et deux gyrophares sur le toit. Il
+    entre par la gauche et traverse tout l’écran. Sa grande lame, à l’avant, pousse la neige : un tas grossit devant elle
+    et la neige gicle par-dessus. Par la vitre de la portière, on voit son conducteur, dessiné façon dessin animé : un
+    enfant de 6 ou 7 ans au teint brun, aux cheveux courts un peu frisés, en t-shirt bleu, les deux mains sur le volant.
+    Il sourit et tire un bout de langue tant il est concentré.
     La traversée dure de **10 secondes** (presque pas de neige) à **20 secondes** (neige au plus haut), réglables dans
     `themes/hiver/theme.mjs` (`reglages.deneigeuse`). Pendant son passage, la neige ne s’entasse plus et la pelle attend.
-    Elle découvre aussi le flocon d’or enfoui de la page des familles. Le bouton marche au clavier, et les lecteurs
-    d’écran annoncent l’arrivée de la déneigeuse puis la fin du déneigement.
+    Il découvre aussi le flocon d’or enfoui de la page des familles. Le bouton marche au clavier, et les lecteurs
+    d’écran annoncent l’arrivée du chasse-neige puis la fin du déneigement.
   - Rien ne reste caché pour de bon : la page gagne en bas une marge de la hauteur de la neige, et un élément atteint
     avec la touche Tab remonte au-dessus de la neige.
   - Avec « réduire les animations », il ne neige pas. Pour essayer sans attendre : ajouter `#neige-rapide` à
@@ -398,7 +399,7 @@ Garder les règles d’Halloween : couper les animations avec « réduire les an
   l’ouvre avec le bouton « Ouvre-le ! » (ou Entrée), le nœud se défait et tombe, le couvercle s’envole, des étoiles
   jaillissent et un message animé souhaite « Joyeux Noël, Noah ! ». Le texte se règle dans `themes/hiver/theme.mjs`
   (`reglages.noel.cadeau`). Pour l’essayer un autre jour : ajouter `#25-decembre` à l’adresse.
-- **L’annonce des nouveautés** présente tout l’hiver en cinq rubriques : partout sur le site (neige, pelle, déneigeuse,
+- **L’annonce des nouveautés** présente tout l’hiver en cinq rubriques : partout sur le site (neige, pelle, chasse-neige,
   manchot, surprises), la chasse aux flocons d’or et le diplôme, les nouveaux jeux (avec leurs liens), les dinosaures du froid
   (liens vers les 4 fiches) et Noël (décembre, cadeau du 25). Elle n’apparaît **qu’une seule fois**, même d’une visite
   à l’autre (mémoire durable, clé `annonce-hiver-nouveautes`).
