@@ -115,9 +115,9 @@
     "</g>" +
     // La bonne joue toute ronde et rose.
     '<ellipse cx="1.2" cy="9.4" rx="3.8" ry="2.6" fill="#e0745c" opacity=".42"/>' +
-    // Le tout petit nez.
-    '<ellipse cx="14" cy="7.4" rx="1.5" ry="1.1" fill="#87502f"/>' +
-    '<circle cx="13.5" cy="7" r=".4" fill="#c58a64" opacity=".8"/>' +
+    // Le tout petit nez, entre les yeux.
+    '<ellipse cx="8.8" cy="7.7" rx="1.5" ry="1.1" fill="#87502f"/>' +
+    '<circle cx="8.3" cy="7.3" r=".4" fill="#c58a64" opacity=".8"/>' +
     // La petite bouche qui sourit.
     '<path d="M6.4 10.2 Q10 11.6 13.6 9.8 Q12.9 14.2 9.9 14.3 Q7 14.2 6.4 10.2 Z" fill="#6a2a1c" stroke="' + TRAIT + '" stroke-width="1" stroke-linejoin="round"/>' +
     '<path d="M8 13.2 Q9.9 12.2 11.8 12.9 Q11 14.2 9.9 14.2 Q8.6 14.1 8 13.2 Z" fill="#e0707a"/>';
