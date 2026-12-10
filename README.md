@@ -359,8 +359,7 @@ Garder les règles d’Halloween : couper les animations avec « réduire les an
     entre par la gauche et traverse tout l’écran. Sa grande lame, à l’avant, pousse la neige : un tas grossit devant elle
     et la neige gicle par-dessus. Par la vitre de la portière, on voit son conducteur, dessiné façon dessin animé : un
     enfant de 6 ou 7 ans au teint brun, aux cheveux courts un peu frisés, en t-shirt bleu, les deux mains sur le volant.
-    Il a un visage tout rond, de grands yeux ronds et brillants, et il sourit en tirant un bout de langue tant il est
-    concentré.
+    Il a un visage tout rond, de grands yeux ronds et brillants bien fixés sur la route, et il sourit.
     La traversée dure de **10 secondes** (presque pas de neige) à **20 secondes** (neige au plus haut), réglables dans
     `themes/hiver/theme.mjs` (`reglages.deneigeuse`). Pendant son passage, la neige ne s’entasse plus et la pelle attend.
     Il découvre aussi le flocon d’or enfoui de la page des familles. Le bouton marche au clavier, et les lecteurs

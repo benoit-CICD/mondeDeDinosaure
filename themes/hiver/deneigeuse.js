@@ -7,8 +7,7 @@
    Derrière la cabine, la saleuse bleue ; sur le toit, deux gyrophares. Dans la
    cabine, un petit conducteur de 6 ou 7 ans dessiné façon dessin animé (teint
    brun, cheveux courts un peu frisés, t-shirt bleu, grands yeux ronds) tient le
-   volant à deux mains : il sourit, et il tire un bout de langue tant il est
-   concentré.
+   volant à deux mains : il sourit, les yeux bien fixés sur la route.
 
    Il met de 10 à 20 secondes à traverser l'écran : plus il y a de neige, plus
    il va lentement (reglages.deneigeuse dans theme.mjs). Pendant son passage, la
@@ -89,8 +88,8 @@
      tournée vers la route (à droite) : un visage tout rond aux bonnes joues et au
      petit menton, cerné d'un trait sombre ; un grand front ; deux grands yeux
      ronds bien ouverts, placés bas, qui se touchent, avec de grosses pupilles
-     brillantes ; un tout petit nez ; une petite bouche qui sourit, et le bout de
-     la langue qui dépasse au coin, parce qu'il se concentre. */
+     brillantes qui fixent la route, parce qu'il se concentre ; un tout petit nez ;
+     une petite bouche qui sourit. */
   var TRAIT = "#3b2316";
   var TETE =
     // Le visage.
@@ -119,11 +118,9 @@
     // Le tout petit nez.
     '<ellipse cx="14" cy="7.4" rx="1.5" ry="1.1" fill="#87502f"/>' +
     '<circle cx="13.5" cy="7" r=".4" fill="#c58a64" opacity=".8"/>' +
-    // La petite bouche qui sourit, et le bout de langue au coin.
-    '<path d="M6.6 10.4 Q10 11.6 13.2 10 Q12.6 14 9.8 14.2 Q7.2 14.1 6.6 10.4 Z" fill="#6a2a1c" stroke="' + TRAIT + '" stroke-width="1" stroke-linejoin="round"/>' +
-    '<path d="M8 13.2 Q9.8 12.2 11.6 12.9 Q10.8 14.1 9.8 14.1 Q8.6 14 8 13.2 Z" fill="#e0707a"/>' +
-    '<path d="M12.3 10.8 Q14.6 9.2 16.1 10.7 Q16.7 12.5 14.7 12.7 Q12.9 12.7 12.3 10.8 Z" fill="#ec7d86" stroke="#c35a64" stroke-width=".7" stroke-linejoin="round"/>' +
-    '<path d="M14.4 10.4 L14.8 11.8" stroke="#c35a64" stroke-width=".55" stroke-linecap="round"/>';
+    // La petite bouche qui sourit.
+    '<path d="M6.4 10.2 Q10 11.6 13.6 9.8 Q12.9 14.2 9.9 14.3 Q7 14.2 6.4 10.2 Z" fill="#6a2a1c" stroke="' + TRAIT + '" stroke-width="1" stroke-linejoin="round"/>' +
+    '<path d="M8 13.2 Q9.9 12.2 11.8 12.9 Q11 14.2 9.9 14.2 Q8.6 14.1 8 13.2 Z" fill="#e0707a"/>';
 
   /* Le petit conducteur derrière la vitre de la portière, les deux mains sur le
      volant. */
