@@ -6,9 +6,9 @@
    pousse la neige : un tas grossit devant elle et la neige gicle par-dessus.
    Derrière la cabine, la saleuse bleue ; sur le toit, deux gyrophares. Dans la
    cabine, un petit conducteur de 6 ou 7 ans dessiné façon dessin animé (teint
-   brun, cheveux courts un peu frisés, t-shirt bleu, grands yeux brillants)
-   tient le volant à deux mains : il sourit, et il tire un bout de langue tant il
-   est concentré.
+   brun, cheveux courts un peu frisés, t-shirt bleu, grands yeux blancs) tient
+   le volant à deux mains : il a un grand sourire content, et ses paupières à
+   moitié baissées montrent qu'il est concentré.
 
    Il met de 10 à 20 secondes à traverser l'écran : plus il y a de neige, plus
    il va lentement (reglages.deneigeuse dans theme.mjs). Pendant son passage, la
@@ -77,46 +77,52 @@
   /* Les boucles des cheveux courts et frisés, tout autour du crâne, et une petite
      frange de boucles sur le front (repère de la tête : centre du visage en 0 0). */
   function boucles() {
-    var tour = [[11.5, -12, 3.6], [7, -16, 4], [1, -18, 4.2], [-5.5, -17.5, 4.2], [-11, -14, 4.2],
-      [-15, -8.5, 4], [-16.5, -2.5, 3.8], [-15.5, 3.2, 3.4],
-      [10.2, -11.4, 2.8], [5.4, -12.2, 3.1], [0.4, -12, 3.1], [-4.2, -10.8, 2.8]];
+    var tour = [[13, -11.5, 3], [9.5, -15.6, 3.8], [4, -18.6, 4.2], [-2.2, -19.4, 4.2], [-8.2, -17.6, 4.2],
+      [-12.8, -13, 4], [-15.6, -7.2, 3.8], [-16.4, -1.2, 3.4], [-15.2, 4, 3],
+      [10.8, -13.6, 2.6], [6.2, -15, 2.9], [1.2, -15.4, 2.9], [-3.6, -14.4, 2.7]];
     var s = "";
     for (var k = 0; k < tour.length; k++) s += '<circle cx="' + tour[k][0] + '" cy="' + tour[k][1] + '" r="' + tour[k][2] + '"/>';
     return s;
   }
 
-  /* La tête, façon dessin animé : grosse et ronde, de trois quarts, tournée vers
-     la route (à droite). Les grands yeux brillants regardent devant ; les sourcils,
-     à peine rapprochés, disent qu'il se concentre sans être fâché. */
+  /* La tête, façon dessin animé : un grand visage rond au menton bien marqué, de
+     trois quarts, tourné vers la route (à droite), avec un trait sombre tout
+     autour. Les deux grands yeux blancs se touchent ; les petites pupilles
+     regardent devant, et les paupières à moitié baissées disent qu'il se
+     concentre. En dessous, un grand sourire content, dents et langue visibles. */
+  var TRAIT = "#3b2316";
   var TETE =
-    '<ellipse cx="0" cy="0" rx="16.5" ry="15.6" fill="' + PEAU + '" stroke="' + PEAU_TRAIT + '" stroke-width="1.2"/>' +
+    // Le visage.
+    '<path d="M-15 -2 C-15 -13 -6 -18 3 -18 C12 -18 17 -11 17 -2 C17 6 15 12 10 15.5 C6 18 0 18.5 -5 16.5 C-11 14 -15 8 -15 -2 Z" fill="' + PEAU + '" stroke="' + TRAIT + '" stroke-width="1.3" stroke-linejoin="round"/>' +
     // Les cheveux.
     '<g fill="' + CHEVEUX + '">' +
-    '<path d="M12.5 -9.5 C11 -15.5 4 -19 -3 -18.5 C-11 -18 -17 -12 -17 -4 C-17 1 -16 4 -14.5 6.5 L-11 4 C-12 0 -10.5 -4.5 -7.5 -6.5 C-2.5 -9.5 4.5 -10.5 12.5 -9.5 Z"/>' +
+    '<path d="M14 -11 C12 -17 5 -21 -2 -21 C-10 -21 -17 -14 -17.4 -5 C-17.6 0 -16.6 4 -14.6 6.4 L-11.4 3 C-12.4 -1 -11 -6 -8 -8.4 C-3 -11.6 5 -12.4 14 -11 Z"/>' +
     boucles() + "</g>" +
-    '<path d="M-6 -15.4 q2.4 -2 4.6 .2 M2.6 -16.4 q2.2 -1.4 4 .4 M-12.6 -9.6 q.8 -2.6 3.4 -2.6 M-14.2 -1 q.2 -2.4 2.4 -3 M3.6 -12.8 q1.6 -1.2 3.2 0" fill="none" stroke="#5a3d2e" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<path d="M-7.4 -18.4 q2.4 -2 4.6 .2 M1.6 -19.4 q2.2 -1.4 4 .4 M-13.6 -11.6 q.8 -2.6 3.4 -2.6 M-15.4 -3 q.2 -2.4 2.4 -3 M4.4 -16 q1.6 -1.2 3.2 0" fill="none" stroke="#5a3d2e" stroke-width="1.2" stroke-linecap="round"/>' +
     // L'oreille.
-    '<ellipse cx="-12.4" cy="2.6" rx="3.5" ry="4.5" fill="' + PEAU + '" stroke="' + PEAU_TRAIT + '" stroke-width="1.1"/>' +
-    '<path d="M-11.8 .4 Q-13.8 2.6 -11.8 5" fill="none" stroke="' + PEAU_TRAIT + '" stroke-width=".9" stroke-linecap="round" opacity=".7"/>' +
-    // Les sourcils.
-    '<path d="M.4 -6.2 Q3.4 -8.2 6.4 -6.5 M9.8 -6.5 Q12 -8.2 14.2 -6.6" fill="none" stroke="' + CHEVEUX + '" stroke-width="1.5" stroke-linecap="round"/>' +
-    // Les yeux, avec leurs reflets.
+    '<path d="M-12.4 -1.8 C-17.6 -2.8 -18.4 6.6 -12.8 6.6" fill="' + PEAU + '" stroke="' + TRAIT + '" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<path d="M-13.6 .8 Q-15.6 2.4 -13.6 4.2" fill="none" stroke="' + TRAIT + '" stroke-width=".9" stroke-linecap="round" opacity=".7"/>' +
+    // Les sourcils, fins et arrondis.
+    '<path d="M1.4 -10.4 Q5 -12.2 8.6 -10.6 M11 -10.9 Q13.8 -12.3 16.4 -10.7" fill="none" stroke="' + TRAIT + '" stroke-width="1.3" stroke-linecap="round"/>' +
+    // Les yeux : le blanc, la pupille, la paupière un peu baissée.
     '<g class="conducteur__yeux">' +
-    '<ellipse cx="3.6" cy=".8" rx="3.3" ry="4.4" fill="#24160f"/>' +
-    '<ellipse cx="12.4" cy=".5" rx="2.6" ry="4" fill="#24160f"/>' +
-    '<circle cx="4.8" cy="-.9" r="1.5" fill="#fff"/><circle cx="2.6" cy="2.6" r=".7" fill="#fff" opacity=".85"/>' +
-    '<circle cx="13.3" cy="-1" r="1.15" fill="#fff"/><circle cx="11.6" cy="2.2" r=".5" fill="#fff" opacity=".85"/>' +
+    '<ellipse cx="13" cy="-2.4" rx="4" ry="5.6" fill="#fff" stroke="' + TRAIT + '" stroke-width="1.1"/>' +
+    '<circle cx="15" cy="-1.2" r="1.3" fill="#1d120c"/><circle cx="14.6" cy="-1.7" r=".4" fill="#fff"/>' +
+    '<path d="M9.54 -5.2 A4 5.6 0 0 1 16.46 -5.2 Q13 -4.4 9.54 -5.2 Z" fill="' + PEAU + '" stroke="' + TRAIT + '" stroke-width="1.1" stroke-linejoin="round"/>' +
+    '<ellipse cx="5" cy="-2" rx="4.8" ry="6" fill="#fff" stroke="' + TRAIT + '" stroke-width="1.1"/>' +
+    '<circle cx="7.4" cy="-.8" r="1.5" fill="#1d120c"/><circle cx="6.9" cy="-1.4" r=".45" fill="#fff"/>' +
+    '<path d="M.84 -5 A4.8 6 0 0 1 9.16 -5 Q5 -4.1 .84 -5 Z" fill="' + PEAU + '" stroke="' + TRAIT + '" stroke-width="1.1" stroke-linejoin="round"/>' +
     "</g>" +
-    // Les joues roses.
-    '<ellipse cx="2.4" cy="8" rx="3.6" ry="2.4" fill="#e0745c" opacity=".45"/>' +
-    // Le petit nez rond, au bord du visage.
-    '<ellipse cx="16" cy="4.4" rx="2" ry="1.6" fill="#8a5233"/>' +
-    '<circle cx="15.4" cy="3.8" r=".55" fill="#c58a64" opacity=".8"/>' +
-    // Le sourire, et le bout de langue qui dépasse au coin.
-    '<path d="M6.6 9.4 Q10.2 10.6 13.6 8.6 Q13 14.2 9.8 14.3 Q7 14.2 6.6 9.4 Z" fill="#5a2418" stroke="#4a1f14" stroke-width=".9" stroke-linejoin="round"/>' +
-    '<path d="M8.2 13 Q10.2 11.8 12.3 12.7 Q11.3 14.2 9.8 14.2 Q8.7 14.1 8.2 13 Z" fill="#e8737e"/>' +
-    '<path d="M12 9.8 Q14.6 7.4 16.6 9.2 Q17.6 11.4 15.2 12 Q12.9 12.2 12 9.8 Z" fill="#ec7d86" stroke="#c35a64" stroke-width=".7" stroke-linejoin="round"/>' +
-    '<path d="M14.4 9.4 L14.9 11" stroke="#c35a64" stroke-width=".6" stroke-linecap="round"/>';
+    // La joue, à peine rosée.
+    '<ellipse cx="-2.2" cy="7.4" rx="3" ry="2" fill="#e0745c" opacity=".35"/>' +
+    // Le nez, une petite bosse au bord du visage.
+    '<path d="M15.4 2.6 Q19.4 3.4 18.8 5.8 Q18 7.4 15.2 6.8" fill="' + PEAU + '" stroke="' + TRAIT + '" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>' +
+    // Le grand sourire, ses dents, sa langue, et les petits plis aux coins.
+    '<path d="M1.6 9.2 Q8.4 12 14.6 8.6 Q13.4 15 8.4 15.2 Q3.2 14.8 1.6 9.2 Z" fill="#6a2a1c" stroke="' + TRAIT + '" stroke-width="1.1" stroke-linejoin="round"/>' +
+    '<path d="M2.8 10 Q8.4 12.5 13.6 9.6 L13.2 11.2 Q8.4 13.6 3.3 11.5 Z" fill="#fff"/>' +
+    '<path d="M5 13.7 Q8.6 12.3 12 13.3 Q10.8 15 8.4 15.1 Q6.2 15 5 13.7 Z" fill="#e0707a"/>' +
+    '<path d="M1.6 9.2 Q8.4 12 14.6 8.6" fill="none" stroke="' + TRAIT + '" stroke-width="1.1" stroke-linecap="round"/>' +
+    '<path d="M.7 7.8 Q.1 9.3 1.2 10.4 M15.2 7.5 Q16.2 8.6 15.4 9.8" fill="none" stroke="' + TRAIT + '" stroke-width="1" stroke-linecap="round"/>';
 
   /* Le petit conducteur derrière la vitre de la portière, les deux mains sur le
      volant. */
@@ -143,7 +149,7 @@
     '<circle cx="220" cy="93.6" r="4" fill="' + PEAU + '"/>' +
     '<path d="M218.3 91.3 Q221.3 91 222.6 93.2" fill="none" stroke="' + PEAU_TRAIT + '" stroke-width=".9" stroke-linecap="round" opacity=".6"/>' +
     // La tête, qui bouge un peu avec les cahots.
-    '<g transform="translate(191 73)"><g class="conducteur__tete">' + TETE + "</g></g>" +
+    '<g transform="translate(191 72) scale(.94)"><g class="conducteur__tete">' + TETE + "</g></g>" +
     "</g>";
 
   /* Les nervures de la cuve de la saleuse. */
