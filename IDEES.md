@@ -47,6 +47,4 @@ ou courait, et s'il était seul ou en groupe.
 - **Dossier « Les empreintes fossiles »** : le jeu *Détective des empreintes* n'a pas encore son dossier
   d'indices, contrairement à *Retrouve la maman*. Sites français à citer : Plagne (Ain),
   Crayssac (Lot), Saint-Laurent-de-Trèves (Lozère).
-- **Fiche Protoceratops** : c'est l'animal des œufs à coquille molle ; aujourd'hui le jeu le représente
-  par la famille du Tricératops.
 - **Fiche Leaellynasaura** : un dinosaure polaire d'Australie, déjà évoqué dans le dossier sur l'ère glaciaire.

@@ -51,7 +51,7 @@ export const oeufs = [
   },
   {
     id: "ceratopsien",
-    parent: { nom: "Un cératopsien", famille: "Famille du Tricératops", img: "triceratops" },
+    parent: { nom: "Protoceratops", famille: "Famille du Tricératops", img: "protoceratops" },
     dessin: { forme: 0.15, allonge: 1.5, taille: 12, couleur: "#e6dac6", ligne: "#857459", motif: "rides" },
     indices: {
       forme: "Allongé",

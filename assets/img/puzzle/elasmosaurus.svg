@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-label="Illustration de Elasmosaurus" style="--peau:#3f7f86">
+<title>Elasmosaurus</title>
+<style>
+  .corps, .queue-g { transform-box: fill-box; transform-origin: 70% 60%; }
+  .queue-g { animation: respire 4.4s ease-in-out infinite; }
+  .paupiere { animation: cligne 6s ease-in-out infinite; }
+  .bras { transform-box: fill-box; transform-origin: 0% 0%; animation: salue 3.6s ease-in-out infinite; }
+  .aile-gauche, .aile-droite, .aile, .aile2 { transform-box: fill-box; transform-origin: 90% 50%; animation: bat 2.6s ease-in-out infinite; }
+  .aile-droite, .aile2 { transform-origin: 10% 50%; animation-delay: -.2s; }
+  .massue { transform-box: fill-box; transform-origin: 50% 50%; animation: balance 3.2s ease-in-out infinite; }
+  @keyframes respire { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.012,1.022); } }
+  @keyframes cligne { 0%,92%,100% { fill: transparent; } 95% { fill: var(--peau); } }
+  @keyframes salue { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-11deg); } }
+  @keyframes bat { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+  @keyframes balance { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+    <linearGradient id="d-elasmosaurus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a9d6d4"/>
+      <stop offset="70%" stop-color="#fdf3e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" fill="url(#d-elasmosaurus)"/>
+  <circle cx="330" cy="54" r="30" fill="#ffc861"/>
+  <circle cx="330" cy="54" r="42" fill="#ffc861" opacity=".28"/>
+  <ellipse cx="86" cy="46" rx="36" ry="14" fill="#fff" opacity=".8"/>
+  <ellipse cx="112" cy="38" rx="24" ry="16" fill="#fff" opacity=".8"/>
+  <ellipse cx="236" cy="30" rx="28" ry="11" fill="#fff" opacity=".55"/>
+  <path d="M0 176 L74 108 L120 158 L168 112 L248 176 Z" fill="#1f4447" opacity=".35"/>
+  <path d="M256 176 L318 100 L380 176 Z" fill="#1f4447" opacity=".5"/>
+  <path d="M0 234 Q90 216 190 232 T400 226 L400 280 L0 280 Z" fill="#1f4447" opacity=".22"/>
+  <path d="M0 256 Q110 242 220 254 T400 248 L400 280 L0 280 Z" fill="#1f4447" opacity=".38"/>
+  <g fill="#1f4447" opacity=".6">
+    <path d="M22 274 q-12 -32 3 -52 q7 22 15 30 q3 -22 12 -33 q7 24 4 55 Z"/>
+    <path d="M362 274 q-13 -30 0 -49 q9 19 16 25 q2 -19 10 -30 q8 22 5 54 Z"/>
+  </g><ellipse cx="205" cy="256" rx="150" ry="13" fill="#1f4447" opacity=".16"/><g>
+    <path class="nageoire-arriere" d="M104 170 Q84 198 54 208 Q94 208 118 180 Z" fill="#a9d6d4" stroke="#1f4447" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M206 176 Q192 208 164 222 Q204 216 222 184 Z" fill="#a9d6d4" stroke="#1f4447" stroke-width="5" stroke-linejoin="round"/>
+    <g class="queue-g">
+      <path class="corps" d="M20 158 Q60 150 96 144 Q140 128 186 132 Q228 136 248 150 Q262 164 246 178
+            Q220 194 170 192 Q120 190 92 174 Q60 166 20 158 Z"
+            fill="#3f7f86" stroke="#1f4447" stroke-width="6" stroke-linejoin="round"/>
+      <path class="cou" d="M236 142 Q276 120 302 92 Q326 64 350 50 L362 46 Q374 50 368 62 L356 68 Q336 80 320 104 Q296 140 252 172 Z"
+            fill="#3f7f86" stroke="#1f4447" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M352 46 Q378 36 392 46 Q390 58 364 64 Z" fill="#3f7f86" stroke="#1f4447" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M365.75 57.25 L368.75 62.25 L371.75 57.25 Z" fill="#fffdf6"/><path d="M371.25 55.75 L374.25 60.75 L377.25 55.75 Z" fill="#fffdf6"/><path d="M376.75 54.25 L379.75 59.25 L382.75 54.25 Z" fill="#fffdf6"/><path d="M382.25 52.75 L385.25 57.75 L388.25 52.75 Z" fill="#fffdf6"/>
+      <g class="oeil">
+      <circle cx="360" cy="52" r="6" fill="#fffdf6" stroke="#1f4447" stroke-width="2.5"/>
+      <circle class="pupille" cx="361.08" cy="52" r="3.12" fill="#2a1f1a"/>
+      <circle cx="363" cy="49.48" r="1.32" fill="#fff"/>
+      <ellipse class="paupiere" cx="360" cy="52" rx="7.6" ry="7.6" fill="transparent"/>
+    </g>
+      <ellipse cx="352" cy="62" rx="5" ry="3.1" fill="#ff8f9c" opacity=".45"/>
+      <path d="M110 176 Q160 190 210 188 Q238 184 248 172 Q226 194 172 196 Q126 194 110 176 Z" fill="#a9d6d4" opacity=".55"/>
+      <path class="nageoire-avant" d="M224 182 Q212 218 180 234 Q226 228 242 186 Z" fill="#3f7f86" stroke="#1f4447" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M124 178 Q106 208 76 220 Q118 218 138 184 Z" fill="#3f7f86" stroke="#1f4447" stroke-width="5.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

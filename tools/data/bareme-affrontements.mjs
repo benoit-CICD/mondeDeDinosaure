@@ -500,4 +500,202 @@ export const bareme = [
     protection: null,
     atout: "Leaellynasaura voit peut-être bien dans la pénombre des longues nuits polaires.",
   },
+
+  // --- Les créatures ajoutées en décembre 2026 (fiches de tools/data/dinos-6.mjs) ---
+
+  // Un tyrannosaure primitif : dents pointues et trois doigts griffus à chaque main, plus de bras que le T-rex.
+  // Sa morsure était bien plus faible que celle des grands tyrannosaures (environ 2 400 N, étude de 2023) : 11,
+  // comme Nanuqsaurus et Ceratosaurus, sous les grands théropodes à 12. Ses plumes ne le protègent pas : 2.
+  //   https://en.wikipedia.org/wiki/Yutyrannus
+  //   https://nhm.ac.uk/discover/dino-directory/yutyrannus.html
+  {
+    slug: "yutyrannus", attaque: 11, defense: 2,
+    arme: "ses dents pointues et ses mains à trois griffes",
+    protection: null,
+    atout: "Yutyrannus est le plus grand dinosaure dont on a retrouvé les plumes.",
+  },
+  // Grand carnivore d'au moins 4 t (un jeune). On ne connaît ni son crâne ni ses dents : on lui donne la note d'un
+  // grand théropode sans la pousser au maximum (11). Son corps massif compte comme celui de Giganotosaurus (3).
+  //   https://news.ncsu.edu/releases/new-predator-dinosaur-siats
+  //   https://en.wikipedia.org/wiki/Siats
+  {
+    slug: "siats", attaque: 11, defense: 3,
+    arme: "ses mâchoires de grand chasseur",
+    protection: "son corps massif de plusieurs tonnes",
+    atout: "Siats est l’un des plus grands carnivores jamais trouvés en Amérique du Nord.",
+  },
+  // On ne lui connaît pas d'arme : sa queue est presque entièrement inconnue (le squelette en manque la plus grande
+  // partie), donc on ne lui donne pas de queue-fouet comme à Diplodocus. Il reste des coups de pattes et de queue (2).
+  // Ses épines du cou ont peut-être servi à se défendre (Salgado et Bonaparte 1991 ; Gallina et al. 2019 pour son
+  // cousin Bajadasaurus ; Hallett et Wedel 2016 imaginent qu'elles pouvaient piquer un prédateur), mais Cerda et al.
+  // (2022) y voient plutôt le support d'une voile de parade. Elles sont pointées vers l'arrière et n'attaquent pas :
+  // on les compte en défense, sous l'hypothèse. Il est léger pour un sauropode (environ 3 t), d'où 4 en défense,
+  // au niveau de Diplodocus (taille) et au-dessus d'Edmontosaurus (3). À recalculer si le build signale une égalité.
+  //   https://en.wikipedia.org/wiki/Amargasaurus
+  //   https://pmc.ncbi.nlm.nih.gov/articles/PMC9119615
+  {
+    slug: "amargasaurus", attaque: 2, defense: 4,
+    arme: "ses coups de pattes et de queue",
+    protection: "sa double rangée de hautes épines sur le cou",
+    atout: "Amargasaurus porte sur le cou les plus hautes épines connues chez un sauropode.",
+  },
+  // On ne lui connaît pas d'arme sûre. Un squelette chinois (ZDM0126) porte au bout de la queue quelques vertèbres
+  // soudées, peut-être une petite massue, mais son attribution à Mamenchisaurus est douteuse et Xing et al. la
+  // jugent faible comme arme : on ne la compte pas. Il ne lui reste que son poids, d'où 2 comme Argentinosaurus et
+  // Brachiosaurus. Défense de 4 : environ 15 t, comme Diplodocus (4), sous Apatosaurus (5, 25 t).
+  //   https://en.wikipedia.org/wiki/Mamenchisaurus
+  //   https://www.nhm.ac.uk/discover/news/2023/march/longest-ever-necked-dinosaur-discovered-in-china.html
+  {
+    slug: "mamenchisaurus", attaque: 2, defense: 4,
+    arme: "son poids de plus de dix tonnes",
+    protection: "sa grande taille de plus de 20 mètres de long",
+    atout: "Mamenchisaurus a l’un des cous les plus longs connus chez un animal, presque la moitié de son corps.",
+  },
+  // On ne lui connaît pas d'arme : seulement son poids (2). Il est plus petit que les grands sauropodes (environ
+  // 14 m, 8 à 10 t), mais il avait sans doute quelques ostéodermes dans la peau (Le Loeuff 1995 : quatre pièces
+  // isolées, en plaque, en bulbe ou à épine). Leur attribution n'est pas certaine et ils étaient sans doute épars,
+  // pas une vraie armure : défense de 4, comme Diplodocus, bien sous les thyréophores.
+  //   https://en.wikipedia.org/wiki/Ampelosaurus
+  //   https://fr.wikipedia.org/wiki/Ampelosaurus
+  {
+    slug: "ampelosaurus", attaque: 2, defense: 4,
+    arme: "son poids de plusieurs tonnes",
+    protection: "ses quelques plaques d’os dans la peau",
+    atout: "Ampelosaurus est l’un des dinosaures les mieux connus de France, avec des centaines d’os retrouvés.",
+  },
+  // Comme Parasaurolophus, aucune arme connue : un bec et des dents pour mâcher, des coups de queue (2). Pas
+  // d'armure, taille moyenne (environ 9 m, 3 t) : 2 en défense, comme Parasaurolophus et Maiasaura. La fonction
+  // de la crête (résonance des appels) est l'hypothèse dominante, soutenue par l'oreille interne (Evans et al.
+  // 2009), d'où le « sans doute ».
+  //   https://en.wikipedia.org/wiki/Corythosaurus
+  //   https://people.ohio.edu/witmerl/Downloads/2009_Evans_et_al._lambeosaurine_brains_&_crests.pdf
+  {
+    slug: "corythosaurus", attaque: 2, defense: 2,
+    arme: "ses coups de queue et de pattes",
+    protection: null,
+    atout: "Corythosaurus fait sans doute résonner ses appels graves dans sa crête creuse.",
+  },
+  // Un petit tyrannosaure primitif d'environ 80 kg. On ne connaît que deux petites dents du devant de la mâchoire
+  // (6 à 11 mm, sans crans) et une patte : pas de quoi lui donner plus qu'un petit théropode chasseur comme
+  // Coelophysis (6). Aucune armure, il compte sur sa vitesse : défense 1, comme Coelophysis et Compsognathus.
+  //   https://pmc.ncbi.nlm.nih.gov/articles/PMC6385174
+  //   https://en.wikipedia.org/wiki/Moros_intrepidus
+  {
+    slug: "moros", attaque: 6, defense: 1,
+    arme: "ses petites dents pointues de tyrannosaure",
+    protection: null,
+    atout: "Moros a de longues pattes fines de coureur, faites pour aller vite.",
+  },
+  // Tyrannosaure primitif d'environ 3 m et 125 kg, avec des dents de carnivore et de longs bras à trois doigts
+  // griffus (les tyrannosaures plus récents n'en ont que deux). Pas de mâchoire robuste prouvée comme Dilophosaurus
+  // (9), plus petit que Cryolophosaurus (8), mieux armé que Coelophysis (6) grâce à ses mains : 7. Sa crête de 1,5 mm,
+  // creuse et fragile, servait à parader et ne protège rien : défense 1.
+  //   https://en.wikipedia.org/wiki/Guanlong
+  //   https://sciencedaily.com/releases/2006/02/060209084256.htm
+  {
+    slug: "guanlong", attaque: 7, defense: 1,
+    arme: "ses dents de chasseur et ses mains à trois griffes",
+    protection: null,
+    atout: "Guanlong porte sur le museau une crête d’os creuse, épaisse d’à peine 1,5 millimètre.",
+  },
+  // Vrai tyrannosauridé, avec la mâchoire et les dents épaisses de la famille, une soixantaine de dents en forme de
+  // banane. Bien plus lourd que Nanuqsaurus (11) et que Yutyrannus (11), du même poids qu'Allosaurus (12) : 12, sous
+  // le T-rex (15), dont la morsure record est liée à sa taille et à son crâne très large. Pas d'armure, taille
+  // moyenne : 2, comme Allosaurus.
+  //   https://en.wikipedia.org/wiki/Albertosaurus
+  //   https://ised-isde.canada.ca/site/science/en/educational-resources/history-geological-survey-canada-175-objects/37-albertosaurus-1884
+  {
+    slug: "albertosaurus", attaque: 12, defense: 2,
+    arme: "ses dents épaisses en forme de banane",
+    protection: null,
+    atout: "Albertosaurus vivait peut-être en groupe : on a trouvé au moins douze individus réunis au même endroit.",
+  },
+  // Même famille et mêmes dents que Giganotosaurus : plates, crantées, faites pour trancher (12). Sa morsure,
+  // estimée à environ 25 000 N à l'arrière de la mâchoire (étude de 2022), est bien plus faible que celle du
+  // T-rex, donc il reste sous 15. Pas d'armure, mais un corps massif de plusieurs tonnes : 3, comme Giganotosaurus.
+  //   https://en.wikipedia.org/wiki/Carcharodontosaurus
+  //   https://paulsereno.uchicago.edu/discoveries/carcharodontosaurus/
+  {
+    slug: "carcharodontosaurus", attaque: 12, defense: 3,
+    arme: "ses dents crantées comme celles d’un requin",
+    protection: null,
+    atout: "Carcharodontosaurus doit son nom à ses dents, qui ressemblent à celles du grand requin blanc.",
+  },
+  // --- Brouillon A (fiches protoceratops, psittacosaurus, troodon, utahraptor) ---
+  // Pas de cornes, mais un bec tranchant sur des mâchoires à dents qui cisaillent : le fossile des « Fighting
+  // Dinosaurs » montre son bec refermé sur la main droite d'un Velociraptor. Arme de bec, comme Oviraptor : 3. Sa
+  // collerette, petite chez les jeunes, servait surtout à parader (Hone et al. 2016) et reste bien moins massive que
+  // celle de Pachyrhinosaurus (6) : 3. Des marques de dents de dromaeosauridé sur au moins huit corps (Hone et al.
+  // 2010) montrent qu'il était une proie régulière.
+  //   https://en.wikipedia.org/wiki/Protoceratops
+  //   https://www.qmul.ac.uk/media/news/2016/se/first-demonstration-of-sexual-selection-in-dinosaurs-identified.html
+  {
+    slug: "protoceratops", attaque: 3, defense: 3,
+    arme: "son bec puissant et tranchant",
+    protection: "sa collerette d’os",
+    atout: "Protoceratops a mordu le bras d’un Vélociraptor : un fossile les montre morts en plein combat.",
+  },
+  // Bec de perroquet sans arme connue, sur un animal d'environ 20 kg : 2, comme les herbivores sans arme
+  // (Parasaurolophus, Maiasaura), au-dessus de Leaellynasaura (1). Pas d'armure, mais un camouflage prouvé par les
+  // pigments fossiles (contre-ombrage, Vinther et al. 2016) : 2. Les jeunes étaient la proie de mammifères comme
+  // Repenomamus (Hu et al. 2005 ; Han et al. 2023).
+  //   https://en.wikipedia.org/wiki/Psittacosaurus
+  //   https://bristol.ac.uk/news/2016/september/dinosaur-colour-patterns.html
+  //   https://www.npr.org/2023/07/18/1188275701/this-fossil-of-a-mammal-biting-a-dinosaur-captures-a-death-battles-final-moments
+  {
+    slug: "psittacosaurus", attaque: 2, defense: 2,
+    arme: "son bec de perroquet",
+    protection: "son camouflage, avec un dos foncé et un ventre clair",
+    atout: "Psittacosaurus se cache sans doute bien : son dos foncé et son ventre clair le camouflent à l’ombre des arbres.",
+  },
+  // Petites dents aux gros crans, qui rappellent celles de reptiles herbivores (régime peut-être omnivore). La griffe
+  // agrandie du deuxième orteil est connue chez des troodontidés, mais elle est incertaine pour Troodon lui-même, et
+  // plus petite que la faucille des dromaeosauridés : 4, sous Microraptor (5) et Velociraptor (7). Pas d'armure ; sa
+  // défense, c'est la fuite sur de longues pattes fines : 2, sous Gallimimus (3).
+  //   https://en.wikipedia.org/wiki/Troodon
+  //   https://en.wikipedia.org/wiki/Stenonychosaurus
+  //   https://www.nhm.ac.uk/discover/dino-directory/troodon.html
+  {
+    slug: "troodon", attaque: 4, defense: 2,
+    arme: "ses petites dents en dents de scie",
+    protection: "ses longues pattes fines de coureur",
+    atout: "Troodon doit son nom, « la dent qui blesse », à ses dents aux bords en dents de scie.",
+  },
+  // Griffe en faucille dont l'os mesure 22 cm (environ 24 cm avec l'étui de corne), et des pattes robustes faites
+  // pour frapper fort ; ses tubercules de griffes suggèrent une prise plus forte que celle de Deinonychus à taille
+  // égale. On reste au haut de l'échelle des griffes en faucille, comme Deinonychus (8) : sa grande taille compte
+  // déjà dans le poids. Pas d'armure : 2.
+  //   https://en.wikipedia.org/wiki/Utahraptor
+  //   https://www.nhm.ac.uk/discover/dino-directory/utahraptor.html
+  {
+    slug: "utahraptor", attaque: 8, defense: 2,
+    arme: "sa griffe en faucille de plus de 20 centimètres",
+    protection: null,
+    atout: "Utahraptor est le plus grand raptor connu, presque trois fois plus long que le Vélociraptor.",
+  },
+  // Dents longues (couronne jusqu'à 7 cm), en lame, finement dentelées (18 à 20 denticules par cm) ; bras courts
+  // mais « exceptionnellement robustes », sans doute à trois doigts : 10, comme Herrerasaurus (dents + griffes),
+  // sous Ceratosaurus (dents de 9,3 cm, 11) et Allosaurus (12). Aucune étude de sa morsure. Pas d'armure, corps
+  // moyen à grand : 2, comme Allosaurus. Puissance calculée : 45,0 (poids 1000, vitesse 30). Avec vitesse 25, elle
+  // tomberait à 44,5, à égalité avec Plateosaurus.
+  //   https://en.wikipedia.org/wiki/Megalosaurus
+  //   https://oumnh.ox.ac.uk/node/265961
+  {
+    slug: "megalosaurus", attaque: 10, defense: 2,
+    arme: "ses longues dents dentelées et ses bras robustes",
+    protection: null,
+    atout: "Megalosaurus est sans doute le plus grand chasseur de son territoire, dans l’Angleterre du Jurassique moyen.",
+  },
+  // Dents du maxillaire dentelées et aplaties sur les côtés, grosse griffe au premier doigt, mais bras très courts
+  // (30 % de la longueur des pattes) ; un lézard retrouvé dans son ventre : 3, comme Compsognathus. Ni armure ni
+  // arme défensive ; son camouflage (dos foncé, ventre clair) ne compte pas dans un duel : 1. Puissance calculée :
+  // 7,0 (poids 1, vitesse 30), entre Archaeopteryx (6,5) et Microraptor (10).
+  //   https://en.wikipedia.org/wiki/Sinosauropteryx
+  //   https://www.nhm.ac.uk/discover/dino-directory/sinosauropteryx.html
+  {
+    slug: "sinosauropteryx", attaque: 3, defense: 1,
+    arme: "ses petites dents dentelées et la grosse griffe de son pouce",
+    protection: null,
+    atout: "Sinosauropteryx est assez vif pour attraper des lézards : on en a retrouvé un dans son ventre.",
+  },
 ];
