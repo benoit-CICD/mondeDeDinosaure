@@ -11,7 +11,7 @@ Conçu **mobile-first** : la lecture sur tablette et smartphone est le cas d’u
 
 | Rubrique | Détail |
 |---|---|
-| **42 fiches** de créatures | Illustration, carte d’identité, textes, anecdotes, comparaison de taille |
+| **60 fiches** de créatures | Illustration, carte d’identité, textes, anecdotes, comparaison de taille |
 | **3 périodes** | Trias, Jurassique, Crétacé |
 | **10 familles** | Théropodes, sauropodes, cératopsiens… dont 2 groupes de *cousins* (ptérosaures, reptiles marins) |
 | **1 frise du temps** | 186 millions d’années, chaque créature placée à son époque |
@@ -21,7 +21,7 @@ Conçu **mobile-first** : la lecture sur tablette et smartphone est le cas d’u
 | **1 rubrique Affrontement de dinos** | Les deux jeux de duels, et comment le jeu décide du vainqueur |
 | **Pages légales** | Mentions légales, confidentialité, accessibilité, plan du site |
 
-**93 pages HTML** au total sans thème (94 avec Halloween et son diplôme, 95 avec l’hiver, son diplôme et sa bataille de boules de neige), plus 12 petites pages qui redirigent les anciennes adresses.
+**111 pages HTML** au total sans thème (112 avec Halloween et son diplôme, 113 avec l’hiver, son diplôme et sa bataille de boules de neige), plus 12 petites pages qui redirigent les anciennes adresses.
 
 Les idées pour les prochaines mises à jour sont notées dans [`IDEES.md`](IDEES.md).
 
@@ -55,7 +55,7 @@ index.html                                   l'accueil
 404.html, a-propos.html, mentions-legales.html, confidentialite.html,
 accessibilite.html, credits.html, plan-du-site.html
                                              pages pratiques, restées à la racine
-dinosaures/index.html, dinosaures/<slug>.html   le catalogue et les 42 fiches
+dinosaures/index.html, dinosaures/<slug>.html   le catalogue et les 60 fiches
 familles/index.html, familles/<slug>.html
 periodes/index.html, periodes/<slug>.html, periodes/frise.html
 jeux/index.html, jeux/<slug>.html            la salle de jeux et les mini-jeux
@@ -162,7 +162,9 @@ python3 -m http.server 4173
 2. Choisir un `archetype` parmi ceux de `tools/svg.mjs` — par exemple `theropode-grand`,
    `sauropode`, `ceratopsien`, `raptor`, `ankylosaure`…
 3. Choisir trois `couleurs` : `[corps, ventre clair, contour foncé]`.
-4. Relancer `node tools/build.mjs`.
+4. Pour un vrai dinosaure, ajouter son entrée dans `tools/data/bareme-affrontements.mjs` et sa photo
+   avec `node tools/photos.mjs` (le build refuse un dinosaure sans les deux).
+5. Relancer `node tools/build.mjs`.
 
 La fiche, l’illustration, les entrées du catalogue, de la frise, du plan du site
 et des jeux sont créées automatiquement.

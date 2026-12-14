@@ -74,6 +74,42 @@ function theropode(p, o = {}) {
        <path d="M40 154 q-30 -18 -38 2 q8 16 38 6 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`
     : "";
 
+  /* Duvet de filaments (Yutyrannus…) : une frange ébouriffée le long du dos et de la queue, dessinée
+     derrière le corps, et des touffes au bras et au bout de la queue. */
+  const dos = [[44, 158], [72, 155], [100, 152], [128, 147], [156, 139], [182, 129], [204, 114], [224, 97], [248, 87], [272, 82], [292, 70], [306, 58]];
+  const frange = o.duvet
+    ? `<path d="M${dos[0][0]} ${dos[0][1] + 6} ` +
+      dos.slice(1).map(([x, y], i) => {
+        const [x0, y0] = dos[i];
+        return `Q${(x0 + x) / 2 - 6} ${(y0 + y) / 2 - 22} ${x} ${y - 2}`;
+      }).join(" ") +
+      ` L${dos[dos.length - 1][0] + 8} ${dos[dos.length - 1][1] + 24} L${dos[0][0] + 14} ${dos[0][1] + 2} Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`
+    : "";
+  const duvet = o.duvet
+    ? `<path d="M282 112 q30 6 34 34 q-22 -2 -36 -18 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>
+       <path d="M40 154 q-30 -18 -38 2 q8 16 38 6 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`
+    : "";
+
+  /* Crête d'os unique sur le dessus du museau : basse (Yutyrannus) ou haute (Guanlong). */
+  const creteNez = o.creteNez === "haute"
+    ? `<path d="M328 54 Q334 34 354 30 Q378 26 384 40 Q382 48 374 54 Z" fill="${c2}" stroke="${c3}" stroke-width="4.5" stroke-linejoin="round"/>`
+    : o.creteNez
+    ? `<path d="M334 53 Q350 36 372 46 Q364 50 362 55 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`
+    : "";
+
+  /* Sinosauropteryx : anneaux clairs et foncés sur la queue (connus grâce aux pigments fossiles). */
+  const rayures = o.rayures
+    ? [52, 76, 100, 124].map((x) => `<path d="M${x} ${158 - (x - 40) * 0.1} q4 4 2 9" fill="none" stroke="${c3}" stroke-width="7" stroke-linecap="round" opacity=".55"/>`).join("")
+    : "";
+
+  /* Psittacosaurus : une touffe de longs poils raides sur le dessus de la queue, et une petite corne de joue. */
+  const soies = o.soies
+    ? `<path d="M70 155 l-6 -30 M84 153 l-3 -34 M98 151 l0 -34 M112 149 l3 -32 M126 146 l5 -28" fill="none" stroke="${c3}" stroke-width="3.5" stroke-linecap="round"/>`
+    : "";
+  const jugal = o.jugal
+    ? `<path d="M326 86 l-12 10 l16 2 Z" fill="${c2}" stroke="${c3}" stroke-width="3.5" stroke-linejoin="round"/>`
+    : "";
+
   const creteTravers = o.creteTravers
     ? `<path d="M332 50 q16 -22 40 -14 q-4 10 -2 18 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`
     : "";
@@ -82,9 +118,9 @@ function theropode(p, o = {}) {
     ${limb("M196 148 q-26 34 -14 62 q4 12 -14 16 l-26 4", 18, c3, c3, "patte-arriere")}
     ${limb("M212 146 q-24 36 -10 64 q6 12 -12 16 l-28 4", 22, c1, c3, "")}
     <g class="queue-g">
-      <path class="corps" d="${corps}" fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
+      ${frange}<path class="corps" d="${corps}" fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
       <path d="M50 158 Q120 152 176 140 Q206 132 224 152 Q186 162 128 162 Q84 162 50 158 Z" fill="${c2}" opacity=".55"/>
-      ${museau}${cornes}${creteDouble}${creteTravers}${casque}${plumes}
+      ${museau}${cornes}${creteDouble}${creteTravers}${creteNez}${casque}${plumes}${duvet}${rayures}${soies}${jugal}
       ${o.museauBec ? "" : dents(336, 78, 372, 74, 5, 9)}
       ${oeil(348, 66, 9, c3)}
       ${joue(330, 78, 8)}
@@ -148,6 +184,7 @@ function raptor(p, o = {}) {
 function sauropode(p, o = {}) {
   const { c1, c2, c3 } = p;
   const girafe = o.girafe;
+  const longCou = o.longCou;
 
   const corps = girafe
     ? P("M14 186", "Q64 184 106 178", "Q152 170 186 150", "Q222 128 262 126", "Q302 124 318 148",
@@ -155,13 +192,20 @@ function sauropode(p, o = {}) {
     : P("M10 150", "Q60 148 100 144", "Q150 136 190 120", "Q230 106 268 112", "Q302 118 312 144",
         "Q320 170 298 186", "Q258 202 208 200", "Q148 196 98 178", "Q52 162 10 150", "Z");
 
-  const cou = girafe
+  const cou = longCou
+    /* Mamenchisaurus : un cou immense, tendu en oblique jusqu'au coin de l'image. */
+    ? P("M266 132", "Q300 96 330 70", "Q352 50 372 38", "L384 32", "Q396 36 389 48",
+        "L376 54", "Q358 66 342 88", "Q318 118 300 148", "Z")
+    : girafe
     ? P("M286 134", "Q296 96 306 62", "Q312 36 330 26", "L350 18", "Q363 22 358 36",
         "L343 44", "Q333 54 329 74", "Q321 110 317 142", "Z")
     : P("M292 122", "Q316 96 344 78", "Q362 66 380 62", "L392 60", "Q401 66 392 77",
         "L378 81", "Q360 89 346 105", "Q330 123 318 142", "Z");
 
-  const tete = girafe
+  const tete = longCou
+    ? `<ellipse cx="384" cy="38" rx="15" ry="10.5" transform="rotate(-26 384 38)" fill="${c1}" stroke="${c3}" stroke-width="5"/>
+       ${oeil(385, 34, 6, c3)}${joue(376, 44, 5)}`
+    : girafe
     ? `<ellipse cx="349" cy="26" rx="17" ry="12" transform="rotate(-24 349 26)" fill="${c1}" stroke="${c3}" stroke-width="5"/>
        ${oeil(348, 22, 6.5, c3)}${joue(340, 34, 5.5)}`
     : `<ellipse cx="386" cy="68" rx="17" ry="12" transform="rotate(-16 386 68)" fill="${c1}" stroke="${c3}" stroke-width="5"/>
@@ -171,16 +215,32 @@ function sauropode(p, o = {}) {
     ? [["M148 196 l-5 46", 22], ["M262 186 l7 56", 22], ["M176 198 l-7 48", 26], ["M288 184 l10 60", 26]]
     : [["M144 186 l-5 58", 22], ["M258 182 l7 62", 22], ["M172 192 l-7 54", 26], ["M284 184 l10 60", 26]];
 
+  /* Amargasaurus : deux rangées de longues épines sur le cou, plus courtes sur le dos. */
+  let epines = "";
+  if (o.epines) {
+    [[276, 116, 22], [296, 108, 34], [312, 98, 40], [328, 88, 38], [344, 78, 32], [358, 70, 24], [244, 110, 14], [214, 114, 10]]
+      .forEach(([x, y, h], i) => {
+        epines += `<path d="M${x - 5} ${y + 8} L${x - 10} ${y - h} L${x + 6} ${y + 6} Z" fill="${c3}" stroke="${c3}" stroke-width="3" stroke-linejoin="round" opacity=".75"/>` +
+                  `<path d="M${x + 1} ${y + 10} L${x - 2} ${y - h + 4} L${x + 11} ${y + 8} Z" fill="${c2}" stroke="${c3}" stroke-width="3.5" stroke-linejoin="round"/>`;
+      });
+  }
+
+  /* Ampelosaurus : des plaques d'os (ostéodermes) dans la peau du dos. */
+  const osteodermes = o.osteodermes
+    ? [[118, 146], [150, 136], [182, 126], [214, 118], [246, 116], [276, 122]]
+        .map(([x, y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="11" ry="7" fill="${c2}" stroke="${c3}" stroke-width="3.5"/>`).join("")
+    : "";
+
   return `<g>
     ${limb(pattes[0][0], pattes[0][1], c3, c3)}
     ${limb(pattes[1][0], pattes[1][1], c3, c3)}
     <g class="queue-g">
-      <path class="cou" d="${cou}" fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
+      ${epines}<path class="cou" d="${cou}" fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
       ${tete}
       <path class="corps" d="${corps}" fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
       <path d="${girafe
         ? "M70 188 Q140 196 210 198 Q268 198 306 184 Q262 210 196 208 Q122 204 70 188 Z"
-        : "M70 166 Q140 186 208 192 Q262 196 300 182 Q256 208 190 204 Q120 196 70 166 Z"}" fill="${c2}" opacity=".5"/>
+        : "M70 166 Q140 186 208 192 Q262 196 300 182 Q256 208 190 204 Q120 196 70 166 Z"}" fill="${c2}" opacity=".5"/>${osteodermes}
     </g>
     ${limb(pattes[2][0], pattes[2][1], c1, c3)}
     ${limb(pattes[3][0], pattes[3][1], c1, c3)}
@@ -264,7 +324,10 @@ function ceratopsien(p, o = {}) {
     couronne += `<path d="M316 116 Q296 100 268 102 Q290 110 302 124 Z" fill="${c2}" stroke="${c3}" stroke-width="4.5" stroke-linejoin="round"/>
        <path d="M340 108 Q322 84 292 84 Q316 94 326 114 Z" fill="${c2}" stroke="${c3}" stroke-width="4.5" stroke-linejoin="round"/>`;
   }
-  const cornes = o.couronne
+  const cornes = o.sansCornes
+    /* Protoceratops : pas de vraies cornes, juste une petite bosse sur le museau. */
+    ? `<path d="M362 166 Q366 152 378 154 Q378 162 374 168 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`
+    : o.couronne
     ? `<path d="M352 150 q22 -6 30 6 q-16 8 -30 6 Z" fill="${c2}" stroke="${c3}" stroke-width="4.5" stroke-linejoin="round"/>`
     : o.bosse
     /* Pas de corne sur le nez : une grosse bosse d'os, plate et rugueuse. */
@@ -301,6 +364,11 @@ function hadrosaure(p, o = {}) {
     ? `<path d="M320 72 Q292 44 250 34 Q222 28 214 44 Q234 52 262 66 Q292 82 306 92 Z"
          fill="${c2}" stroke="${c3}" stroke-width="5.5" stroke-linejoin="round"/>`
     : "";
+  /* Corythosaurus : une crête ronde et haute, en forme de casque. */
+  const casque = o.casque
+    ? `<path d="M314 74 Q306 34 336 28 Q366 26 364 56 Q358 70 346 72 Z" fill="${c2}" stroke="${c3}" stroke-width="5" stroke-linejoin="round"/>
+       <path d="M326 62 Q324 42 340 38" fill="none" stroke="${c3}" stroke-width="3" opacity=".4" stroke-linecap="round"/>`
+    : "";
   /* Petite crête osseuse au-dessus des yeux (Maiasaura). */
   const bosse = o.bosse
     ? `<path d="M318 74 Q324 52 342 60 Q334 64 332 72 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`
@@ -313,7 +381,7 @@ function hadrosaure(p, o = {}) {
             Q300 132 272 144 Q234 158 200 164 Q112 174 16 160 Z"
             fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
       <path d="M40 160 Q108 158 158 144 Q196 132 216 140 Q180 158 130 166 Q78 170 40 160 Z" fill="${c2}" opacity=".5"/>
-      ${crete}${bosse}
+      ${crete}${bosse}${casque}
       <path d="M344 66 L380 76 Q390 84 378 92 L344 94 Z" fill="${c1}" stroke="${c3}" stroke-width="5" stroke-linejoin="round"/>
       ${oeil(336, 80, 8, c3)}
       ${joue(326, 92, 7)}
@@ -397,7 +465,10 @@ function oiseauPrimitif(p) {
 
 function pterosaure(p, o = {}) {
   const { c1, c2, c3 } = p;
-  const crete = o.geant
+  const crete = o.creteArriere
+    /* Pteranodon : une longue crête pointée vers l'arrière, qui équilibre le bec. */
+    ? `<path d="M320 78 Q292 56 246 48 Q280 70 314 94 Z" fill="${c2}" stroke="${c3}" stroke-width="5" stroke-linejoin="round"/>`
+    : o.geant
     ? `<path d="M314 62 Q330 28 366 26 Q356 48 352 66 Z" fill="${c2}" stroke="${c3}" stroke-width="5" stroke-linejoin="round"/>`
     : `<path d="M318 64 q18 -16 34 -12 q-14 8 -18 18 Z" fill="${c2}" stroke="${c3}" stroke-width="4" stroke-linejoin="round"/>`;
   return `<g>
@@ -439,6 +510,29 @@ function reptileMarin(p) {
   </g>`;
 }
 
+function plesiosaure(p) {
+  const { c1, c2, c3 } = p;
+  /* Quatre nageoires balayées vers l'arrière : deux du côté caché (claires), deux du côté visible. */
+  return `<g>
+    <path class="nageoire-arriere" d="M104 170 Q84 198 54 208 Q94 208 118 180 Z" fill="${c2}" stroke="${c3}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M206 176 Q192 208 164 222 Q204 216 222 184 Z" fill="${c2}" stroke="${c3}" stroke-width="5" stroke-linejoin="round"/>
+    <g class="queue-g">
+      <path class="corps" d="M20 158 Q60 150 96 144 Q140 128 186 132 Q228 136 248 150 Q262 164 246 178
+            Q220 194 170 192 Q120 190 92 174 Q60 166 20 158 Z"
+            fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
+      <path class="cou" d="M236 142 Q276 120 302 92 Q326 64 350 50 L362 46 Q374 50 368 62 L356 68 Q336 80 320 104 Q296 140 252 172 Z"
+            fill="${c1}" stroke="${c3}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M352 46 Q378 36 392 46 Q390 58 364 64 Z" fill="${c1}" stroke="${c3}" stroke-width="5" stroke-linejoin="round"/>
+      ${dents(366, 58, 388, 52, 4, 5)}
+      ${oeil(360, 52, 6, c3)}
+      ${joue(352, 62, 5)}
+      <path d="M110 176 Q160 190 210 188 Q238 184 248 172 Q226 194 172 196 Q126 194 110 176 Z" fill="${c2}" opacity=".55"/>
+      <path class="nageoire-avant" d="M224 182 Q212 218 180 234 Q226 228 242 186 Z" fill="${c1}" stroke="${c3}" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M124 178 Q106 208 76 220 Q118 218 138 184 Z" fill="${c1}" stroke="${c3}" stroke-width="5.5" stroke-linejoin="round"/>
+    </g>
+  </g>`;
+}
+
 const ARCHETYPES = {
   "theropode-grand": (p) => theropode(p),
   "theropode-petit": (p) => theropode(p, { petit: true }),
@@ -449,26 +543,38 @@ const ARCHETYPES = {
   "theropode-crete": (p) => theropode(p, { creteDouble: true }),
   "theropode-crete-travers": (p) => theropode(p, { creteTravers: true }),
   "theropode-oviraptor": (p) => theropode(p, { museauBec: true, casque: true, plumes: true }),
+  "theropode-plume": (p) => theropode(p, { duvet: true, creteNez: true }),
+  "theropode-plume-petit": (p) => theropode(p, { petit: true, duvet: true }),
+  "theropode-plume-raye": (p) => theropode(p, { petit: true, duvet: true, rayures: true }),
+  "theropode-crete-nez": (p) => theropode(p, { petit: true, creteNez: "haute" }),
+  "psittacosaure": (p) => theropode(p, { petit: true, museauBec: true, soies: true, jugal: true }),
   "spinosaure": (p) => spinosaure(p),
   "raptor": (p) => raptor(p),
   "raptor-plume": (p) => raptor(p, { quatreAiles: true }),
   "sauropode": (p) => sauropode(p),
   "sauropode-girafe": (p) => sauropode(p, { girafe: true }),
+  "sauropode-epines": (p) => sauropode(p, { epines: true }),
+  "sauropode-long-cou": (p) => sauropode(p, { longCou: true }),
+  "sauropode-armure": (p) => sauropode(p, { osteodermes: true }),
   "stegosaure": (p) => stegosaure(p),
   "stegosaure-pointes": (p) => stegosaure(p, { pointes: true }),
   "ankylosaure": (p) => ankylosaure(p),
   "ceratopsien": (p) => ceratopsien(p),
   "ceratopsien-couronne": (p) => ceratopsien(p, { couronne: true }),
   "ceratopsien-bosse": (p) => ceratopsien(p, { bosse: true }),
+  "ceratopsien-sans-cornes": (p) => ceratopsien(p, { sansCornes: true }),
   "hadrosaure": (p) => hadrosaure(p),
   "hadrosaure-crete": (p) => hadrosaure(p, { crete: true }),
   "hadrosaure-bosse": (p) => hadrosaure(p, { bosse: true }),
+  "hadrosaure-casque": (p) => hadrosaure(p, { casque: true }),
   "pachycephalosaure": (p) => pachycephalosaure(p),
   "therizinosaure": (p) => therizinosaure(p),
   "oiseau-primitif": (p) => oiseauPrimitif(p),
   "pterosaure": (p) => pterosaure(p),
   "pterosaure-geant": (p) => pterosaure(p, { geant: true }),
+  "pterosaure-crete": (p) => pterosaure(p, { creteArriere: true }),
   "reptile-marin": (p) => reptileMarin(p),
+  "plesiosaure": (p) => plesiosaure(p),
 };
 
 const STYLE = `

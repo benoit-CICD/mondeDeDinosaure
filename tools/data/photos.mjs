@@ -1,12 +1,33 @@
 // Crédits des photographies — GÉNÉRÉ par tools/photos.mjs, ne pas modifier à la main.
 // Toutes les images proviennent de Wikimedia Commons sous licence libre.
 export const photos = {
+  "albertosaurus": {
+    "fichier": "Albertosaurus NT small.jpg",
+    "auteur": "Nobu Tamura email:nobu.tamura@yahoo.com http://spinops.blogspot.com/ http://paleoexhibit.blogspot.com/",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Albertosaurus_NT_small.jpg"
+  },
   "allosaurus": {
     "fichier": "Allosaurus Juvenile Reconstruction.jpg",
     "auteur": "Fred Wierum",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Allosaurus_Juvenile_Reconstruction.jpg"
+  },
+  "amargasaurus": {
+    "fichier": "Amargasaurus Reconstruction Fred Wierum.png",
+    "auteur": "Fred Wierum",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Amargasaurus_Reconstruction_Fred_Wierum.png"
+  },
+  "ampelosaurus": {
+    "fichier": "AmpelosaurusDB.jpg",
+    "auteur": "ДиБгд at Russian Wikipedia",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:AmpelosaurusDB.jpg"
   },
   "ankylosaurus": {
     "fichier": "Ankylosaurus magniventris reconstruction.png",
@@ -50,6 +71,13 @@ export const photos = {
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_NT_new.jpg"
   },
+  "carcharodontosaurus": {
+    "fichier": "Carcharodontosaurus.png",
+    "auteur": "Fred Wierum",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Carcharodontosaurus.png"
+  },
   "carnotaurus": {
     "fichier": "Carnotaurus Reconstruction (2022).png",
     "auteur": "Fred Wierum",
@@ -77,6 +105,13 @@ export const photos = {
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Compsognathus_Conty.png"
+  },
+  "corythosaurus": {
+    "fichier": "Life reconstruction of Corythosaurus casuarius.png",
+    "auteur": "Connor Ashbridge",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Corythosaurus_casuarius.png"
   },
   "cryolophosaurus": {
     "fichier": "Cryolophosaurus reconstruction (flipped).jpg",
@@ -113,6 +148,13 @@ export const photos = {
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_sp._reconstruction.PNG"
   },
+  "elasmosaurus": {
+    "fichier": "Elasmosaurus platyurus.png",
+    "auteur": "Connor Ashbridge",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Elasmosaurus_platyurus.png"
+  },
   "eoraptor": {
     "fichier": "Eoraptor lunensis.png",
     "auteur": "w:en:user:Debivort",
@@ -133,6 +175,13 @@ export const photos = {
     "licence": "CC BY 2.5",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
     "page": "https://commons.wikimedia.org/wiki/File:Giganotosaurus_BW.jpg"
+  },
+  "guanlong": {
+    "fichier": "Guanlong wucaii by durbed.jpg",
+    "auteur": "Durbed",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Guanlong_wucaii_by_durbed.jpg"
   },
   "herrerasaurus": {
     "fichier": "Herrerasaurus ischigualastensis Illustration.jpg",
@@ -176,12 +225,33 @@ export const photos = {
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Maiasaura_peeblesorum.png"
   },
+  "mamenchisaurus": {
+    "fichier": "Mamenchisaurus TD.png",
+    "auteur": "TotalDino",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_TD.png"
+  },
+  "megalosaurus": {
+    "fichier": "Megalosaurus TD.png",
+    "auteur": "TotalDino",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Megalosaurus_TD.png"
+  },
   "microraptor": {
     "fichier": "Microraptor Restoration.png",
     "auteur": "Fred Wierum",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Microraptor_Restoration.png"
+  },
+  "moros": {
+    "fichier": "Moros intrepidus reconstruction.png",
+    "auteur": "Tom Parker",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moros_intrepidus_reconstruction.png"
   },
   "mosasaurus": {
     "fichier": "Mosasaurus hoffmanni life.jpg",
@@ -232,6 +302,27 @@ export const photos = {
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:202010_Plateosaurus_engelhardti.png"
   },
+  "protoceratops": {
+    "fichier": "Protoceratops andrewsi Restoration.png",
+    "auteur": "PaleoNeolitic",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_Restoration.png"
+  },
+  "psittacosaurus": {
+    "fichier": "Psittacosaurus mongoliensis.png",
+    "auteur": "Connor Ashbridge",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis.png"
+  },
+  "pteranodon": {
+    "fichier": "Pteranodon longiceps mmartyniuk wiki.png",
+    "auteur": "Matt Martyniuk",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pteranodon_longiceps_mmartyniuk_wiki.png"
+  },
   "pterodactylus": {
     "fichier": "Pterodactylus BMMS7 life.png",
     "auteur": "Matthew Martyniuk",
@@ -245,6 +336,20 @@ export const photos = {
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Quetzalcoatlus_northropi.png"
+  },
+  "siats": {
+    "fichier": "Siats reconstruction.png",
+    "auteur": "PaleoNeolitic",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Siats_reconstruction.png"
+  },
+  "sinosauropteryx": {
+    "fichier": "Sinosauropteryx color (without scale bar).jpg",
+    "auteur": "Fiann M. Smithwick, Robert Nicholls, Innes C. Cuthill, Jakob Vinther",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sinosauropteryx_color_(without_scale_bar).jpg"
   },
   "spinosaurus": {
     "fichier": "Spinosaurus aegyptiacus life reconstruction.png",
@@ -281,6 +386,13 @@ export const photos = {
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Juvenile_reconstruction_of_Triceratops.png"
   },
+  "troodon": {
+    "fichier": "Life reconstruction of Stenonychosaurus.png",
+    "auteur": "Tomopteryx",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Stenonychosaurus.png"
+  },
   "tyrannosaurus": {
     "fichier": "Tyrannosaurus rex Reconstruction by Nobu Tamura.jpg",
     "auteur": "Nobu Tamura",
@@ -288,11 +400,25 @@ export const photos = {
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_Reconstruction_by_Nobu_Tamura.jpg"
   },
+  "utahraptor": {
+    "fichier": "Utahraptor Restoration.png",
+    "auteur": "Fred Wierum",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Utahraptor_Restoration.png"
+  },
   "velociraptor": {
     "fichier": "Velociraptor Restoration.png",
     "auteur": "Fred Wierum",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Velociraptor_Restoration.png"
+  },
+  "yutyrannus": {
+    "fichier": "Yutyrannus TD.png",
+    "auteur": "TotalDino",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yutyrannus_TD.png"
   }
 };

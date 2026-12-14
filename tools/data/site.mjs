@@ -126,7 +126,7 @@ export const regimes = [
   { slug: "carnivore", nom: "Carnivore", emoji: "🥩", couleur: "#c0392b", texte: "Il mange de la viande : d’autres dinosaures, des reptiles, des mammifères." },
   { slug: "herbivore", nom: "Herbivore", emoji: "🌿", couleur: "#3f8f6c", texte: "Il ne mange que des plantes : feuilles, fougères, aiguilles de conifères." },
   { slug: "omnivore", nom: "Omnivore", emoji: "🍽️", couleur: "#d59b2f", texte: "Il mange un peu de tout : plantes, insectes, petits animaux." },
-  { slug: "piscivore", nom: "Piscivore", emoji: "🐟", couleur: "#2f6fa8", texte: "Il mange surtout des poissons, qu’il pêche dans les rivières et les lacs." },
+  { slug: "piscivore", nom: "Piscivore", emoji: "🐟", couleur: "#2f6fa8", texte: "Il mange surtout des poissons, qu’il pêche dans les rivières, les lacs ou la mer." },
 ];
 
 export const glossaire = [
